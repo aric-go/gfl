@@ -141,6 +141,15 @@ func updateCommandDescriptions() {
 		rebaseCmd.Short = strings.GetPath("rebase.short")
 	}
 
+	// Update squash command
+	if squashCmd != nil {
+		squashCmd.Short = strings.GetPath("squash.short")
+		squashCmd.Long = strings.GetPath("squash.long")
+		squashCmd.Flags().Lookup("message").Usage = strings.GetPath("squash.message_flag")
+		squashCmd.Flags().Lookup("edit").Usage = strings.GetPath("squash.edit_flag")
+		squashCmd.Flags().Lookup("no-push").Usage = strings.GetPath("squash.no_push_flag")
+	}
+
 	// Update rename command
 	if renameCmd != nil {
 		renameCmd.Short = strings.GetPath("rename.short")

@@ -328,6 +328,41 @@ echo 'source <(gfl completion bash)' >> ~/.bashrc
 echo 'source <(gfl completion zsh)' >> ~/.zshrc
 ```
 
+### 13. squash - 合并 commit 并强制推送
+
+将指定 commit（含）到 HEAD 的所有 commit 合并为**一个 commit**，然后执行 `git push --force-with-lease` 更新远程分支。适用于 MR/PR 提交前整理提交历史。
+
+```bash
+# 查看从 <commit> 到 HEAD 的提交
+git log --oneline <commit>..HEAD
+
+# 合并 <commit> 及其之后的所有 commit，并确认后强制推送
+gfl squash <commit>
+
+# 使用自定义 commit 信息（非交互式，可直接用于脚本）
+gfl squash <commit> -m "feat: add homework page" -y
+
+# 交互式编辑合并后的 commit 信息（保留所有原始 message 供编辑）
+gfl squash <commit> --edit
+
+# 只在本地合并，稍后手动推送
+gfl squash <commit> --no-push
+```
+
+**执行流程：**
+
+1. 校验当前目录是 git 仓库、工作区干净、`<commit>` 是当前分支的祖先
+2. 通过临时 `GIT_SEQUENCE_EDITOR` 自动把后续 `pick` 改为 `fixup`（`--edit` 时为 `squash`）
+3. 执行 `git rebase -i <commit>~`，失败时自动 `git rebase --abort` 回滚
+4. 如指定 `-m`，通过 `git commit --amend -m` 设置最终提交信息
+5. 执行 `git push --force-with-lease`（需先通过 `gfl p` 建立上游分支）
+
+**安全约束：**
+
+- 默认会显示合并数量与目标分支并要求确认，加 `-y` 可跳过
+- 工作区不干净时直接拒绝，避免 rebase 中途失败
+- 当前分支没有上游分支时拒绝推送，防止误推到错误目标
+
 ## 全局选项
 
 所有命令都支持以下全局选项：

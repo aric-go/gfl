@@ -96,6 +96,7 @@ Available Commands:
   start       开始一个新功能 (alias: s)
   sweep       清理包含特定关键词的分支 (alias: clean, rm)
   sync        同步远程仓库
+  squash      将多个 commit 合并为一个并强制推送 (alias: sq)
   tag         创建版本标签
   version     获取程序版本
 

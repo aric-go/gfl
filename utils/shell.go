@@ -2,6 +2,7 @@ package utils
 
 import (
 	"fmt"
+	"os"
 	"os/exec"
 	"strings"
 	"time"
@@ -158,6 +159,27 @@ func RunCommandWithArgs(executable string, args []string, message string) error 
 
 	spin.Stop()
 	return nil
+}
+
+// RunCommandInteractive executes a command with inherited stdin/stdout/stderr.
+// Use this for operations that need a terminal: interactive rebase editors,
+// credential prompts, or any command that writes meaningful progress output.
+//
+// Extra environment entries (KEY=VALUE) are appended to the current environment.
+func RunCommandInteractive(executable string, args []string, env ...string) error {
+	if IsDebugMode() {
+		debugBox("Executing command (interactive)", executable+" "+strings.Join(args, " "))
+	}
+
+	cmd := exec.Command(executable, args...)
+	cmd.Stdin = os.Stdin
+	cmd.Stdout = os.Stdout
+	cmd.Stderr = os.Stderr
+	if len(env) > 0 {
+		cmd.Env = append(os.Environ(), env...)
+	}
+
+	return cmd.Run()
 }
 
 // GetLocalBranches retrieves a list of all local Git branches.
