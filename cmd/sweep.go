@@ -74,12 +74,8 @@ func cleanLocalBranches(keyword string, confirm bool, exactMatch bool, force boo
     }
 
     if shouldDelete {
-      // 执行命令: git branch -d branch-name (安全删除) 或 git branch -D branch-name (强制删除)
-      deleteFlag := "-d"
-      if force {
-        deleteFlag = "-D"
-      }
-      command := fmt.Sprintf("git branch %s %s", deleteFlag, branch)
+      // 直接强制删除本地分支（未合并的分支也能删除）
+      command := fmt.Sprintf("git branch -D %s", branch)
       if confirm {
         if err := utils.RunCommandWithSpin(command, strings.GetPath("sweep.deleting_local")); err != nil {
           utils.Errorf(strings.GetPath("sweep.delete_local_error", branch, err))
