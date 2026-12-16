@@ -52,14 +52,39 @@ var prCmd = &cobra.Command{
 		}
 
 		// 确定目标分支
-		var baseBranch = config.DevBaseBranch
+		// 优先级：显式参数 > 根据当前分支自动推断 > 默认开发分支
+		var explicitBase string
 		if len(args) > 0 {
-			baseBranch = args[0]
+			explicitBase = args[0]
 		}
+		baseBranch := resolvePrBaseBranch(currentBranch, explicitBase, config.DevBaseBranch, config.ProductionBranch)
 
 		// 创建 GitHub PR
 		utils.CreatePr(baseBranch, currentBranch)
 	},
+}
+
+// resolvePrBaseBranch determines the PR/MR target branch from the current branch
+// and the configured workflow branches.
+//
+// Resolution order:
+//  1. An explicit base branch (positional argument) always wins.
+//  2. On the dev branch, target the production branch (dev -> main/master).
+//  3. On the production branch, target the dev branch (main/master -> dev).
+//  4. Any other branch (feature/fix/hotfix, etc.) targets the dev branch.
+func resolvePrBaseBranch(currentBranch, explicitBase, devBranch, productionBranch string) string {
+	if explicitBase != "" {
+		return explicitBase
+	}
+
+	switch currentBranch {
+	case devBranch:
+		return productionBranch
+	case productionBranch:
+		return devBranch
+	default:
+		return devBranch
+	}
 }
 
 func init() {

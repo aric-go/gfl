@@ -134,6 +134,16 @@ gfl pr --sync
 - 可选择在浏览器中打开 PR 列表
 - **安全同步**: `--sync` 选项会检查工作目录状态，防止代码丢失，失败时自动回滚
 
+**目标分支自动推断（未显式指定基础分支时）：**
+
+| 当前分支 | 目标分支 | 说明 |
+|---------|---------|------|
+| `feature/*`、`fix/*`、`hotfix/*` 等 | `devBaseBranch`（默认 `dev`） | 行为保持不变 |
+| `devBaseBranch`（默认 `dev`） | `productionBranch`（默认 `main`） | 开发分支向生产分支提 PR |
+| `productionBranch`（默认 `main`/`master`） | `devBaseBranch`（默认 `dev`） | 生产分支向开发分支提 PR/MR |
+
+分支名取自配置值 `devBaseBranch` 和 `productionBranch`，显式传入的位置参数（如 `gfl pr main`）始终优先于自动推断。
+
 ### 5. release - 创建发布版本
 
 基于最新标签创建新的发布版本。
