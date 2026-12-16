@@ -1,0 +1,10 @@
+[
+  { "type": "file", "name": "index", "label": "介绍" },
+  { "type": "file", "name": "quick-start", "label": "快速开始" },
+  { "type": "file", "name": "commands", "label": "命令参考" },
+  { "type": "file", "name": "configuration", "label": "配置" },
+  { "type": "file", "name": "workflows", "label": "工作流" },
+  { "type": "file", "name": "pr", "label": "PR 与目标分支" },
+  { "type": "file", "name": "internationalization", "label": "国际化" },
+  { "type": "file", "name": "faq", "label": "常见问题" }
+]

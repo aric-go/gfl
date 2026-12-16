@@ -22,5 +22,10 @@ dist/
 /gfl
 
 
+# Rspress docs build
+doc_build
+__site__/doc_build
+.rspress
+
 # Claude
 .claude/*.local.json

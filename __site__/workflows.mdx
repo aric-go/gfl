@@ -1,0 +1,147 @@
+---
+title: 工作流
+description: 功能开发、热修复与版本发布的推荐流程
+---
+
+# 工作流
+
+GFL 面向 GitHub Flow：以开发分支为基线，短生命周期分支承载变更，通过 PR / MR 合入。
+
+## 团队协作约定
+
+```yaml
+# .gfl.config.yml  —— 团队共享
+devBaseBranch: develop
+productionBranch: main
+nickname: ""
+featurePrefix: feature
+fixPrefix: fix
+hotfixPrefix: hotfix
+```
+
+```yaml
+# .gfl.config.local.yml.template  —— 个人模板
+nickname: your-github-username
+debug: false
+```
+
+- `.gfl.config.yml` 提交到版本控制，`.gfl.config.local.yml` 加入 `.gitignore`
+- 团队成员使用相同的前缀与基础分支配置
+- 分支描述使用英文、连字符分隔，尽量包含票号，如 `PROJ-123-user-profile`
+
+## 功能开发
+
+```bash
+# 1. 同步远程
+gfl sync
+
+# 2. 创建功能分支
+gfl s user-profile
+
+# 3. 开发中随时发布，便于备份与协作
+gfl p
+
+# 4. 提 PR（目标自动指向 devBaseBranch）
+gfl pr --open
+
+# 5. 合并后清理
+gfl sweep feature --confirm
+```
+
+提交历史较乱时，可在提 PR 前整理：
+
+```bash
+git log --oneline <commit>..HEAD
+gfl sq <commit> -m "feat: add user profile" -y
+```
+
+## 修复常规缺陷
+
+```bash
+gfl fix login-validation
+# ...开发、提交...
+gfl p
+gfl pr --open       # 目标为 devBaseBranch
+```
+
+## 紧急修复
+
+热修复从 `productionBranch` 创建，不走开发分支：
+
+```bash
+gfl hf critical-security-fix
+# ...修复、提交...
+gfl p
+gfl pr --open       # hotfix 分支走默认规则，目标为 devBaseBranch
+
+# 需要直接指向生产分支时显式指定
+gfl pr main --open
+
+# 合并后打补丁版本
+gfl release --hotfix
+gfl tag --type patch
+
+# 把生产分支的变更同步回开发分支（二选一）
+gfl pr --sync       # 本地合并并推送
+gfl fwd             # 通过 gh 创建 PR，走代码审查
+```
+
+## 版本发布
+
+```bash
+gfl release --type minor   # 创建 releases/release-x.x.x
+gfl tag --type minor       # 创建并推送标签
+gfl sweep release --confirm
+```
+
+## 分支清理
+
+```bash
+gfl sweep feature              # 本地包含 feature 的分支
+gfl sweep feature --remote     # 远程分支
+gfl sweep feature -l -r -e -y  # 本地+远程、精确匹配、免确认
+```
+
+当前所在分支不会被删除；默认仍需交互确认，除非传入 `--confirm`。
+
+## 提交与 PR 约定
+
+```bash
+git commit -m "feat: add user authentication"
+git commit -m "fix: resolve login validation error"
+git commit -m "docs: update API documentation"
+```
+
+PR 标题建议：
+
+- 功能：`feat: 添加用户认证`
+- 修复：`fix: 修复登录校验错误`
+- 热修复：`hotfix: 修复安全漏洞`
+
+## Shell 自动补全
+
+```bash
+echo 'source <(gfl completion bash)' >> ~/.bashrc
+echo 'source <(gfl completion zsh)'  >> ~/.zshrc
+```
+
+## CI 中使用
+
+```yaml
+- name: Setup gfl
+  run: |
+    curl -L https://github.com/aric-go/gfl/releases/latest/download/gfl-linux-amd64 -o gfl
+    chmod +x gfl
+    sudo mv gfl /usr/local/bin/
+
+- name: Tag
+  run: gfl tag --type ${{ github.event.inputs.version_type }}
+```
+
+在 CI 环境中用 `GFL_CONFIG_FILE` 指向仓库内固定的配置，避免依赖个人本地配置。
+
+## 相关
+
+- [PR 与目标分支](/pr)
+- [配置](/configuration)
+- [命令参考](/commands)

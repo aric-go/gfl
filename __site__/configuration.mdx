@@ -1,0 +1,133 @@
+---
+title: 配置
+description: 配置文件、优先级与全部配置字段
+---
+
+# 配置
+
+GFL 使用 Viper 读取配置，支持全局配置、本地配置和自定义配置三层覆盖。
+
+## 配置文件
+
+### 全局配置 `.gfl.config.yml`
+
+团队共享的设置，建议提交到版本控制。
+
+```yaml
+debug: false
+devBaseBranch: dev
+productionBranch: main
+nickname: aric
+featurePrefix: feature
+fixPrefix: fix
+hotfixPrefix: hotfix
+branchCaseFormat: original
+platform: github
+```
+
+### 本地配置 `.gfl.config.local.yml`
+
+个人覆盖项，应加入 `.gitignore`。
+
+```yaml
+nickname: your-github-name
+featurePrefix: feat
+debug: true
+```
+
+当命令在 Git 仓库的子目录执行时，配置会在仓库根目录查找，无需回到根目录运行。
+
+## 字段参考
+
+| 字段 | 类型 | 默认值 | 说明 |
+|------|------|--------|------|
+| `debug` | `boolean` | `false` | 输出详细执行信息 |
+| `devBaseBranch` | `string` | `dev` | 开发基础分支；功能/修复分支的起点，PR 默认目标 |
+| `productionBranch` | `string` | `main` | 生产分支；热修复分支的起点 |
+| `nickname` | `string` | 空 | 开发者标识，写入分支名 |
+| `featurePrefix` | `string` | `feature` | 功能分支前缀 |
+| `fixPrefix` | `string` | `fix` | 修复分支前缀 |
+| `hotfixPrefix` | `string` | `hotfix` | 热修复分支前缀 |
+| `branchCaseFormat` | `string` | `original` | 分支描述部分的命名风格 |
+| `platform` | `string` | `github` | PR 平台：`github` 或 `gitlab` |
+
+`branchCaseFormat` 支持：`original`（原样）、`lower`、`upper`、`snake`、`camel`、`pascal`、`kebab`。前缀与昵称始终保留原样，只转换描述部分。
+
+`platform` 为 `gitlab` 时，`gfl pr` 生成 GitLab Merge Request 创建链接，并支持自托管域名。
+
+## 优先级
+
+配置合并顺序（从低到高）：
+
+1. 内置默认值
+2. 全局配置 `.gfl.config.yml`
+3. 本地配置 `.gfl.config.local.yml`
+4. 自定义配置 `GFL_CONFIG_FILE` 指向的文件
+
+命令行参数在其支持的字段上优先级最高，例如 `gfl -d` 会覆盖配置文件中的 `debug`。
+
+内部实现为每个字段维护一个 `*Set` 标记，用于区分「未配置」与「显式设置为空值或 `false`」。因此本地配置中写 `debug: false` 也会真正覆盖上层的 `debug: true`。
+
+## 查看配置
+
+```bash
+gfl config
+# 或
+gfl c
+```
+
+输出包含三部分：合并后的最终值表、每一项的来源、以及检测到的配置文件列表。来源颜色约定：红色 Custom、黄色 Local、蓝色 Global、青色 Default。
+
+## 配置示例
+
+### 团队使用 develop / master
+
+```yaml
+# .gfl.config.yml
+devBaseBranch: develop
+productionBranch: master
+featurePrefix: feature
+fixPrefix: bugfix
+hotfixPrefix: hotfix
+nickname: ""
+```
+
+此时：
+
+- `gfl s login` 基于 `develop` 创建 `feature/login`
+- 在 `develop` 分支执行 `gfl pr` 会打开指向 `master` 的 MR
+- 在 `master` 分支执行 `gfl pr` 会打开指向 `develop` 的 MR
+
+### 使用 JIRA 编号
+
+```yaml
+nickname: ""
+featurePrefix: feature
+branchCaseFormat: original
+```
+
+生成分支：`feature/PROJ-123-user-profile`。
+
+### 大小写风格
+
+```yaml
+nickname: ""
+branchCaseFormat: kebab
+```
+
+`gfl s UserProfilePage` 生成 `feature/user-profile-page`。
+
+### 自定义配置文件
+
+```bash
+export GFL_CONFIG_FILE=/path/to/ci-config.yml
+gfl config
+```
+
+若该环境变量指向的正是全局或本地配置文件（按绝对路径判定），则不会重复加载。
+
+## 相关
+
+- [PR 与目标分支](/pr)
+- [国际化](/internationalization)
+- [常见问题](/faq)

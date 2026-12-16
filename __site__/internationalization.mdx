@@ -1,0 +1,69 @@
+---
+title: 国际化
+description: GFL 提示文案的语言文件结构与扩展方式
+---
+
+# 国际化
+
+GFL 面向用户的文案集中存放在 `utils/strings/strings.yml`，不散落在命令代码里。
+
+## 文件结构
+
+顶层按语言分组，目前包含 `zh-CN` 与 `en-US`：
+
+```yaml
+zh-CN:
+  root:
+    short: "GitHub Flow CLI"
+    confirm_flag: "确认操作"
+
+en-US:
+  root:
+    short: "GitHub Flow CLI"
+    confirm_flag: "Confirm operation"
+```
+
+访问时使用点路径：
+
+```go
+strings.GetPath("root.confirm_flag")
+```
+
+带格式化占位符的文案可继续传参：
+
+```go
+utils.Errorf(strings.GetPath("pr.current_branch_error", err))
+```
+
+## 加载时机
+
+语言文件在 `Execute()` 阶段通过 `strings.LoadStrings()` 加载，早于 Cobra 执行命令。因此**不能在命令变量定义时**调用 `strings.GetPath()` 设置 `Short` 等字段——此时文案尚未加载。
+
+新增命令时遵循两步：
+
+1. 在命令定义里写硬编码的 `Short` 占位
+2. 在 `cmd/root.go` 的 `updateCommandDescriptions()` 中回填：
+
+```go
+if yourcommandCmd != nil {
+    yourcommandCmd.Short = strings.GetPath("yourcommand.short")
+    yourcommandCmd.Flags().Lookup("flagname").Usage = strings.GetPath("yourcommand.flag_flag")
+}
+```
+
+## 新增文案
+
+1. 在 `strings.yml` 的 `zh-CN` 与 `en-US` 下添加相同点路径的键
+2. 在命令 `Run` 函数中使用 `strings.GetPath()` 读取
+3. 若新增参数说明，同步更新 `updateCommandDescriptions()` 中的 `Usage`
+
+英文缺失时回退到中文，因此最低限度可以先补中文键，再补英文翻译。
+
+## 当前语言
+
+`zh-CN` 与 `en-US` 两套文案均已覆盖根命令与全部命令。缺少翻译的键会自动回退到中文版本。
+
+## 相关
+
+- [命令参考](/commands)
+- [配置](/configuration)

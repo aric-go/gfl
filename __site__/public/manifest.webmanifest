@@ -1,0 +1,17 @@
+{
+  "name": "gfl - GitHub Flow CLI",
+  "short_name": "gfl",
+  "description": "用一条命令简化分支、PR/MR 与版本发布工作流。",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": [
+    {
+      "src": "logo-rect.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

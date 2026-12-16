@@ -13,10 +13,19 @@
 
 ## 📚 Documentation
 
+- [🌐 在线文档](https://aric-go.github.io/gfl/) - Rspress 文档站
 - [🚀 快速开始](docs/quick-start.md) - 5分钟快速上手
 - [📖 完整命令文档](docs/commands.md) - 所有命令的详细用法
 - [⚙️ 配置指南](docs/configuration.md) - 自定义 GFL 配置
 - [💡 最佳实践](docs/best-practices.md) - 团队协作和工作流程建议
+
+本地预览文档站（文档源在 `__site__/`）：
+
+```bash
+pnpm docs:dev      # 开发服务器
+pnpm docs:build    # 构建到 doc_build/
+pnpm docs:preview  # 预览构建结果
+```
 
 ## 🔧 Workflows
 

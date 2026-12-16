@@ -1,0 +1,120 @@
+---
+overview: true
+title: 介绍
+description: gfl —— 简化 GitHub Flow 的命令行工具
+---
+
+# gfl
+
+`gfl`（GitHub Flow CLI）是一个基于 Go 的命令行工具，把分支创建、发布、PR/MR、版本发布与分支清理串成一套固定流程。它不替代 Git，只在关键节点上提供约定和快捷方式。
+
+## 特性
+
+- **分支命名统一**：`feature/`、`fix/`、`hotfix/` 前缀与昵称由配置决定
+- **目标分支自动推断**：`gfl pr` 根据当前分支自动选择 PR/MR 目标分支
+- **PR / MR 双平台**：通过 `platform` 配置切换 GitHub 与 GitLab
+- **配置分层**：全局配置团队共享，本地配置个人覆盖
+- **交互式操作**：分支切换、配置查看、危险操作确认
+- **中英双语**：面向用户的提示随语言配置切换
+
+## 安装
+
+从源码安装：
+
+```bash
+git clone https://github.com/aric-go/gfl.git
+cd gfl
+go install
+```
+
+也可以在项目根目录用 npm 脚本构建 macOS 二进制：
+
+```bash
+npm run build        # 输出 dist/gfl
+npm run bin:link     # 链接到 /usr/local/bin/gfl
+```
+
+或直接从 [Releases](https://github.com/aric-go/gfl/releases) 下载对应平台的二进制文件。
+
+## 初始化
+
+```bash
+cd your-project
+gfl init --nickname yourname
+```
+
+初始化会生成 `.gfl.config.yml`。需要覆盖个人设置时，创建 `.gfl.config.local.yml` 并加入 `.gitignore`。
+
+## 第一个 PR
+
+```bash
+gfl s user-auth          # 从 devBaseBranch 创建 feature 分支
+git add . && git commit -m "feat: add user auth"
+gfl p                    # 推送并建立上游分支
+gfl pr --open            # 打开 PR 创建页
+```
+
+## 核心概念
+
+| 概念 | 说明 |
+|------|------|
+| `devBaseBranch` | 开发基础分支，默认 `dev`。功能/修复分支从这里创建，PR 默认目标是它 |
+| `productionBranch` | 生产分支，默认 `main`。热修复分支从这里创建 |
+| `featurePrefix` / `fixPrefix` / `hotfixPrefix` | 三类分支的前缀，默认 `feature` / `fix` / `hotfix` |
+| `nickname` | 开发者标识，为空时分支名不含昵称层级 |
+| `branchCaseFormat` | 描述部分的命名风格，支持 `original`、`lower`、`upper`、`snake`、`camel`、`pascal`、`kebab` |
+| `platform` | PR 平台，`github` 或 `gitlab` |
+
+分支命名格式：
+
+```text
+feature/<nickname>/<name>     nickname 为空时为 feature/<name>
+fix/<nickname>/<name>
+hotfix/<nickname>/<name>
+releases/release-x.x.x
+```
+
+## 命令速览
+
+| 命令 | 别名 | 作用 |
+|------|------|------|
+| `start` | `s` | 创建功能分支 |
+| `bugfix` | `b`、`fix` | 创建修复分支 |
+| `hotfix` | `hf`、`hot` | 创建热修复分支 |
+| `checkout` | `co` | 交互式切换分支 |
+| `publish` | `p` | 推送当前分支并建立上游 |
+| `pr` | `mr` | 打开 PR / MR 创建页 |
+| `forward` | `fwd` | 用 PR 把生产分支同步回开发分支 |
+| `rebase` | `rb` | 更新当前分支 |
+| `squash` | `sq` | 合并提交并强制推送 |
+| `rename` | `mv` | 重命名本地/远程分支 |
+| `copy` | `cp` | 复制分支 |
+| `sync` | `up` | 同步远程仓库 |
+| `release` | `rl` | 创建发布版本 |
+| `tag` | `t` | 创建版本标签 |
+| `bump` | `bp` | 递增版本号 |
+| `sweep` | `clean`、`rm` | 清理分支 |
+| `config` | `c` | 查看当前配置与来源 |
+| `info` | `i` | 查看仓库信息 |
+| `restore` | `r` | 恢复文件 |
+
+完整参数见[命令参考](/commands)。
+
+## 目录
+
+```text
+├── cmd/                  # Cobra 命令定义
+├── utils/                # Git / 配置 / PR / 版本号等逻辑
+├── utils/strings/        # 中英文提示 (strings.yml)
+├── docs/                 # 历史 Markdown 文档
+├── __site__/             # 本站 Rspress 文档源
+├── rspress.config.ts     # 文档站配置
+└── justfile              # 构建与本地链接任务
+```
+
+## 下一步
+
+- [快速开始](/quick-start)：从零走通一次开发流程
+- [命令参考](/commands)：所有命令与参数
+- [配置](/configuration)：配置字段、优先级与示例
+- [PR 与目标分支](/pr)：目标分支自动推断规则

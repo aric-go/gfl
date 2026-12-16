@@ -1,0 +1,122 @@
+---
+title: 常见问题
+description: 配置、分支、PR 与同步问题的排查方法
+---
+
+# 常见问题
+
+## 配置文件找不到
+
+在项目根目录执行：
+
+```bash
+gfl init
+# 已有配置需要覆盖时
+gfl init --force
+```
+
+在 Git 仓库子目录执行时，配置会从仓库根目录查找。可用 `gfl config` 查看当前检测到的配置文件路径。
+
+## 想确认某个配置值来自哪里
+
+```bash
+gfl config
+```
+
+输出逐项显示最终值与来源（Custom / Local / Global / Default）。本地配置中显式写 `debug: false` 也会覆盖上层的 `true`。
+
+## PR 目标分支不是预期的
+
+`gfl pr` 的目标分支取决于**当前分支**与配置中的 `devBaseBranch`、`productionBranch`：
+
+- 功能 / 修复 / 热修复分支 → `devBaseBranch`
+- 当前分支等于 `devBaseBranch` → `productionBranch`
+- 当前分支等于 `productionBranch` → `devBaseBranch`
+
+先确认：
+
+```bash
+git branch --show-current
+gfl config
+```
+
+需要临时覆盖时直接传位置参数：`gfl pr <target-branch>`。详见 [PR 与目标分支](/pr)。
+
+## PR 创建失败，提示远程分支不存在
+
+先发布当前分支：
+
+```bash
+gfl publish
+gfl pr
+```
+
+## 分支同步失败
+
+```bash
+git remote -v          # 确认 origin
+git fetch origin
+gfl sync
+gfl pr --sync          # 重新执行生产分支到开发分支的同步
+```
+
+`--sync` 要求工作目录干净，且失败时会尝试切回原分支。有未提交改动时先提交或 stash。
+
+## squash 提示没有上游分支
+
+```bash
+gfl p                  # 建立上游跟踪关系
+gfl sq <commit>
+```
+
+`squash` 还要求工作区干净、`<commit>` 是当前分支的祖先。
+
+## 需要看详细执行信息
+
+配置文件中开启：
+
+```yaml
+debug: true
+```
+
+或对单次命令使用全局参数：
+
+```bash
+gfl pr -d
+```
+
+## GitLab 上生成的是 PR 链接
+
+改用 GitLab 平台：
+
+```yaml
+platform: gitlab
+```
+
+生成的将是 Merge Request 创建链接，并支持自托管 GitLab 域名。
+
+## forward 命令报 gh 相关错误
+
+`gfl forward` 依赖 GitHub CLI：
+
+```bash
+gh --version
+gh auth login
+```
+
+另外需保证 `devBaseBranch` 与 `productionBranch` 不是同一个值。
+
+## 版本号递增不符合预期
+
+`--type` 的取值是 `patch`、`minor`、`major`，按语义化版本递增：
+
+```bash
+gfl tag --type patch   # v1.0.0 -> v1.0.1
+gfl tag --type minor   # v1.0.0 -> v1.1.0
+gfl tag --type major   # v1.0.0 -> v2.0.0
+```
+
+## 相关
+
+- [命令参考](/commands)
+- [配置](/configuration)
