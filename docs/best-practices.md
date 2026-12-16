@@ -71,7 +71,7 @@
 
 ```bash
 # 1. 同步最新代码
-gfl sync
+gfl fetch
 
 # 2. 开始新功能
 gfl s feature-name
@@ -218,7 +218,7 @@ fi
 
 ```bash
 # 定期同步远程仓库
-gfl sync
+gfl fetch
 
 # 在网络良好环境下操作以确保获取最新代码
 ```
@@ -281,7 +281,7 @@ debug: true
 1. **分支冲突**
    ```bash
    # 同步最新代码
-   gfl sync
+   gfl fetch
    # 重新基于最新代码
    git rebase dev
    ```

@@ -196,7 +196,7 @@ gfl rls --hotfix
 ### 标准发布流程
 ```bash
 # 1. 确保开发分支稳定
-gfl sync
+gfl fetch
 git checkout develop
 git pull origin develop
 
@@ -335,7 +335,7 @@ gfl rls --type minor
    git branch -r | grep develop
 
    # 同步远程分支
-   gfl sync
+   gfl fetch
 
    # 创建开发分支（如果不存在）
    git checkout -b develop origin/main
@@ -466,7 +466,7 @@ jobs:
 
 - `gfl tag`: 创建版本标签
 - `gfl hotfix`: 创建热修复分支
-- `gfl sync`: 同步远程仓库
+- `gfl fetch`: 同步远程仓库
 - `gfl checkout`: 切换分支
 - `gfl sweep`: 清理分支
 - `git tag`: 原生标签命令

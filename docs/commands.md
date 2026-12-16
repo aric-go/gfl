@@ -250,7 +250,7 @@ gfl rm feature
 
 ```bash
 # 同步所有远程仓库
-gfl sync
+gfl fetch
 ```
 
 **功能说明：**

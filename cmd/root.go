@@ -91,9 +91,9 @@ func updateCommandDescriptions() {
 		checkoutCmd.Short = strings.GetPath("checkout.short")
 	}
 
-	// Update sync command
-	if syncCmd != nil {
-		syncCmd.Short = strings.GetPath("sync.short")
+	// Update fetch command
+	if fetchCmd != nil {
+		fetchCmd.Short = strings.GetPath("fetch.short")
 	}
 
 	// Update tag command

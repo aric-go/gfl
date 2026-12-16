@@ -13,7 +13,7 @@
   { "type": "file", "name": "squash", "label": "squash 压缩提交" },
   { "type": "file", "name": "rename", "label": "rename 重命名" },
   { "type": "file", "name": "copy", "label": "copy 复制分支" },
-  { "type": "file", "name": "sync", "label": "sync 同步远程" },
+  { "type": "file", "name": "fetch", "label": "fetch 更新引用" },
   { "type": "file", "name": "release", "label": "release 发布版本" },
   { "type": "file", "name": "tag", "label": "tag 版本标签" },
   { "type": "file", "name": "bump", "label": "bump 递增版本" },

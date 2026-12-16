@@ -269,7 +269,7 @@ gfl sweep login-page-crash --local
    gfl config
 
    # 同步远程分支
-   gfl sync
+   gfl fetch
 
    # 检查分支是否存在
    git branch -r | grep main

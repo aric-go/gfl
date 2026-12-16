@@ -64,7 +64,7 @@ gfl fwd -t "Sync release changes" -b "Forwarding release branch changes to dev"
 
 ## 相关命令
 
-- `gfl sync`: 同步远程仓库到本地
+- `gfl fetch`: 同步远程仓库到本地
 - `gfl pr`: 创建 Pull Request
 - `gfl release`: 创建 Release
 
@@ -75,7 +75,7 @@ gfl fwd -t "Sync release changes" -b "Forwarding release branch changes to dev"
 
 ```bash
 # 1. 确保远程分支已同步
-gfl sync
+gfl fetch
 
 # 2. 创建 forward PR
 gfl forward
@@ -106,7 +106,7 @@ ERROR: 开发分支和发布分支不能相同，请检查配置文件
 
 ```bash
 # 典型的 forward 工作流
-gfl sync                    # 1. 同步远程分支
+gfl fetch                    # 1. 同步远程分支
 gfl forward                 # 2. 创建 forward PR
 # 在 GitHub 上审查并合并 PR
 ```

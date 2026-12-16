@@ -412,7 +412,7 @@ gfl start fix:memory-leak
 
 2. **"远程分支不存在"**
    ```bash
-   gfl sync
+   gfl fetch
    gfl start feature-name
    ```
 

@@ -308,7 +308,7 @@ gfl pr --open  # 打开 PR 页面进行手动检查
 ```bash
 # 创建 PR 前检查
 git status
-gfl sync
+gfl fetch
 gfl publish
 ```
 
@@ -327,5 +327,5 @@ gfl publish
 - `gh pr create`: 底层使用的 GitHub CLI 命令
 - `gfl publish`: 发布分支
 - `gfl checkout`: 切换分支
-- `gfl sync`: 同步仓库
+- `gfl fetch`: 同步仓库
 - `gfl sweep`: 清理分支

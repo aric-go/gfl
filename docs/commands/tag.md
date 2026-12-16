@@ -176,7 +176,7 @@ gfl tag
 ### 标准发布流程
 ```bash
 # 1. 确保代码已合并到 develop
-gfl sync
+gfl fetch
 
 # 2. 创建发布分支
 gfl release --type minor
@@ -347,7 +347,7 @@ git tag -l | sort -V
 - `git tag`: 原生标签命令
 - `gh release`: GitHub CLI Release 命令
 - `gfl release`: 创建发布分支
-- `gfl sync`: 同步远程仓库
+- `gfl fetch`: 同步远程仓库
 - `git checkout`: 切换分支
 
 ## 配置依赖

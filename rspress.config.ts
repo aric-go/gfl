@@ -46,7 +46,7 @@ export default defineConfig({
               { text: 'checkout · 切换分支', link: '/commands/checkout' },
               { text: 'copy · 复制分支', link: '/commands/copy' },
               { text: 'rename · 重命名', link: '/commands/rename' },
-              { text: 'sync · 同步远程', link: '/commands/sync' },
+              { text: 'fetch · 更新引用', link: '/commands/fetch' },
             ],
           },
           {

@@ -1,19 +1,16 @@
 ---
-title: sync
-description: 同步远程仓库并清理失效引用
+title: fetch
+description: 更新远程引用并清理失效引用
 ---
 
-# sync
+# fetch
 
 更新远程引用：拉取 `origin` 的最新信息并清理本地已删除的远程分支引用。不影响本地工作分支。
-
-别名：`up`
 
 ## 语法
 
 ```bash
-gfl sync
-gfl up
+gfl fetch
 ```
 
 ## 执行流程
@@ -25,17 +22,17 @@ gfl up
 
 ## 使用示例
 
-**开始工作前同步**
+**开始工作前更新引用**
 
 ```bash
-gfl sync
+gfl fetch
 gfl s new-feature
 ```
 
-**定期清理远程引用**
+**定期清理失效引用**
 
 ```bash
-gfl up
+gfl fetch
 gfl co          # 交互式选择时不再显示已删除的远程分支
 ```
 

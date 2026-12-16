@@ -348,7 +348,7 @@ gfl sweep user-profile --local
 ### 与其他命令的协作
 - `gfl start`: 创建需要发布的新分支
 - `gfl pr`: 发布后创建 Pull Request
-- `gfl sync`: 同步远程仓库状态
+- `gfl fetch`: 同步远程仓库状态
 - `gfl checkout`: 切换到其他分支
 
 ## 使用示例
@@ -447,7 +447,7 @@ git status
 git log origin/HEAD..HEAD
 
 # 检查远程状态
-gfl sync
+gfl fetch
 ```
 
 ### 2. 频繁发布
@@ -465,5 +465,5 @@ gfl sync
 - `git push`: 原生推送命令
 - `git push -u origin HEAD`: 底层实际执行命令
 - `gfl pr`: 创建 Pull Request
-- `gfl sync`: 同步远程仓库
+- `gfl fetch`: 同步远程仓库
 - `gfl start`: 创建新分支

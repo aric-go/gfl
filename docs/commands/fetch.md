@@ -1,17 +1,17 @@
-# GFL Sync 命令技术文档
+# GFL Fetch 命令技术文档
 
 ## 概述
 
-`gfl sync` 命令用于同步远程仓库到本地仓库，更新所有远程仓库引用，保持本地与远程的同步状态。
+`gfl fetch` 命令用于更新远程仓库引用，拉取 `origin` 的最新信息并清理本地已删除的远程分支引用，保持本地引用与远程一致。
 
 ## 实现原理
 
 ### 1. 命令定义
 
 ```go
-var syncCmd = &cobra.Command{
-    Use:   "sync",
-    Short: "Sync remote repository to local repository/update all remote repository references",
+var fetchCmd = &cobra.Command{
+    Use:   "fetch",
+    Short: "Fetch remote repository and update all remote references",
     Run: func(cmd *cobra.Command, args []string) {
         // 实现逻辑
     },
@@ -22,15 +22,15 @@ var syncCmd = &cobra.Command{
 
 #### 步骤 1: 获取远程更新
 ```go
-if err := utils.RunCommandWithSpin("git fetch origin", strings.GetPath("sync.fetching")); err == nil {
-    utils.Success(strings.GetPath("sync.fetch_success"))
+if err := utils.RunCommandWithSpin("git fetch origin", strings.GetPath("fetch.fetching")); err == nil {
+    utils.Success(strings.GetPath("fetch.fetch_success"))
 }
 ```
 
 #### 步骤 2: 清理过时的远程分支引用
 ```go
-if err := utils.RunCommandWithSpin("git remote update origin --prune", strings.GetPath("sync.updating")); err == nil {
-    utils.Success(strings.GetPath("sync.sync_success"))
+if err := utils.RunCommandWithSpin("git remote update origin --prune", strings.GetPath("fetch.updating")); err == nil {
+    utils.Success(strings.GetPath("fetch.sync_success"))
 }
 ```
 
@@ -76,7 +76,7 @@ git remote update origin --prune
 
 ### 4. 完整 Shell 命令展示原理
 
-以下是 `gfl sync` 命令的完整执行过程和对应的 shell 命令：
+以下是 `gfl fetch` 命令的完整执行过程和对应的 shell 命令：
 
 #### 步骤 0: 初始化检查
 ```bash
@@ -126,7 +126,7 @@ git branch -r
 #### 步骤 3: 完整执行示例
 ```bash
 # 用户执行
-$ gfl sync
+$ gfl fetch
 
 # GFL 内部执行序列:
 # 1. 检查 Git 仓库
@@ -299,34 +299,34 @@ done
 ### 1. 日常开发中的同步
 ```bash
 # 每天开始工作前
-gfl sync
+gfl fetch
 
 # 切换分支前确保最新
-gfl sync
+gfl fetch
 gfl checkout
 ```
 
 ### 2. 协作开发中的同步
 ```bash
 # 同事合并了 PR 后
-gfl sync
+gfl fetch
 
 # 查看是否有新的远程分支
-gfl sync
+gfl fetch
 git branch -r
 ```
 
 ### 3. 版本发布前的同步
 ```bash
 # 发布前确保所有更改都已获取
-gfl sync
+gfl fetch
 gfl release --type minor
 ```
 
 ### 4. CI/CD 流水线中
 ```bash
 # 构建前同步最新代码
-gfl sync
+gfl fetch
 npm test
 ```
 
@@ -362,7 +362,7 @@ npm test
 ### 典型开发工作流
 ```bash
 # 1. 每日开始工作
-gfl sync
+gfl fetch
 
 # 2. 查看新的远程分支
 git branch -r
@@ -371,14 +371,14 @@ git branch -r
 gfl start new-feature
 
 # 4. 开发过程中定期同步
-gfl sync
+gfl fetch
 git pull origin develop  # 如果需要更新当前分支
 ```
 
 ### 协作工作流
 ```bash
 # 1. 同事创建了新功能分支
-gfl sync
+gfl fetch
 
 # 2. 查看新分支
 git branch -r | grep feature
@@ -390,7 +390,7 @@ git checkout -b feature/collaborator/feature-name origin/feature/collaborator/fe
 ### 发布准备工作流
 ```bash
 # 1. 确保所有更改都已同步
-gfl sync
+gfl fetch
 
 # 2. 检查 develop 分支状态
 git checkout develop
@@ -404,13 +404,13 @@ gfl release --type patch
 
 ### 基本使用
 ```bash
-gfl sync
+gfl fetch
 ```
 
 ### 完整同步工作流
 ```bash
 # 1. 同步远程仓库
-gfl sync
+gfl fetch
 # 输出: 正在获取远程更新...
 # 输出: 远程更新获取成功
 # 输出: 正在更新远程引用...
@@ -429,7 +429,7 @@ git pull origin develop
 #!/bin/bash
 # 自动同步脚本
 echo "同步远程仓库..."
-gfl sync
+gfl fetch
 
 if [ $? -eq 0 ]; then
     echo "同步成功，继续构建..."
@@ -515,7 +515,7 @@ git fetch origin --tags
 ```bash
 # 使用 cron 定时同步
 # 每小时同步一次
-0 * * * * cd /path/to/project && gfl sync
+0 * * * * cd /path/to/project && gfl fetch
 ```
 
 ### 3. 批量操作
@@ -541,7 +541,7 @@ git config --global submodule.fetchJobs 4
 ```
 
 ### GFL 工作流建议
-- 每日开始工作前执行 `gfl sync`
+- 每日开始工作前执行 `gfl fetch`
 - 定期检查远程分支状态
 - 及时清理已合并的分支
 
