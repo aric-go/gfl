@@ -21,6 +21,59 @@ export default defineConfig({
     ['meta', { name: 'apple-mobile-web-app-title', content: 'gfl' }],
   ],
   themeConfig: {
+    nav: [
+      { text: '指南', link: '/' },
+      { text: '快速开始', link: '/quick-start' },
+      {
+        text: '命令',
+        items: [
+          { text: '命令总览', link: '/commands/' },
+          {
+            text: '配置与信息',
+            items: [
+              { text: 'init · 初始化', link: '/commands/init' },
+              { text: 'config · 配置', link: '/commands/config' },
+              { text: 'info · 仓库信息', link: '/commands/info' },
+              { text: 'restore · 恢复文件', link: '/commands/restore' },
+            ],
+          },
+          {
+            text: '分支管理',
+            items: [
+              { text: 'start · 功能分支', link: '/commands/start' },
+              { text: 'bugfix · 修复分支', link: '/commands/bugfix' },
+              { text: 'hotfix · 热修复', link: '/commands/hotfix' },
+              { text: 'checkout · 切换分支', link: '/commands/checkout' },
+              { text: 'copy · 复制分支', link: '/commands/copy' },
+              { text: 'rename · 重命名', link: '/commands/rename' },
+              { text: 'sync · 同步远程', link: '/commands/sync' },
+            ],
+          },
+          {
+            text: '提交与审查',
+            items: [
+              { text: 'publish · 发布分支', link: '/commands/publish' },
+              { text: 'pr · 创建 PR', link: '/commands/pr' },
+              { text: 'forward · 同步分支', link: '/commands/forward' },
+              { text: 'rebase · 变基', link: '/commands/rebase' },
+              { text: 'squash · 压缩提交', link: '/commands/squash' },
+              { text: 'sweep · 清理分支', link: '/commands/sweep' },
+            ],
+          },
+          {
+            text: '版本发布',
+            items: [
+              { text: 'release · 发布分支', link: '/commands/release' },
+              { text: 'tag · 版本标签', link: '/commands/tag' },
+              { text: 'bump · 递增版本', link: '/commands/bump' },
+            ],
+          },
+        ],
+      },
+      { text: '工作流', link: '/workflows' },
+      { text: '配置', link: '/configuration' },
+      { text: 'PR 与目标分支', link: '/pr' },
+    ],
     socialLinks: [
       {
         icon: 'github',

@@ -1,0 +1,73 @@
+---
+title: copy
+description: 从当前分支复制出新分支
+---
+
+# copy
+
+基于当前分支的远程版本创建一个新分支并切换过去，适合在现有分支上继续开一条并行线。
+
+别名：`cp`
+
+## 语法
+
+```bash
+gfl copy [new-branch-name] [flags]
+gfl cp [new-branch-name]
+```
+
+## 参数
+
+| 参数 | 别名 | 说明 |
+|------|------|------|
+| `--confirm` | `-y` | 确认自动生成分支名（未提供名称时必填） |
+
+## 行为
+
+1. 检查工作目录干净
+2. `git fetch origin`
+3. 校验当前分支在远程存在
+4. 检查新分支名本地未占用
+5. `git checkout -b <new> origin/<current>`
+
+**名称生成规则**：
+
+- 提供 `<new-branch-name>`：按 `featurePrefix` + 昵称生成，如 `feature/afei/<name>`
+- 不提供名称：取当前分支最后一段加 `-copyed` 后缀，如 `feature/afei/login-copyed`；此时必须加 `-y` 确认
+
+## 使用示例
+
+**指定新分支名**
+
+```bash
+# 当前在 feature/afei/login
+gfl copy login-experiment
+# 创建 feature/afei/login-experiment，基于 origin/feature/afei/login
+```
+
+**自动生成名称**
+
+```bash
+gfl cp -y
+# 创建 feature/afei/login-copyed
+```
+
+**未加 -y 时的提示**
+
+```bash
+gfl cp
+# 提示：未提供分支名，将自动生成 'feature/afei/login' -> 'feature/afei/login-copyed'
+# 并使用 -y 或 --confirm 标志确认操作；本次不执行
+```
+
+## 注意
+
+- 新分支基于当前分支的**远程版本**，本地未推送的更改不会带过去
+- 当前分支必须已推送到远程，否则报「当前分支在远程仓库中不存在」
+- 工作目录必须干净
+
+## 相关
+
+- [start](/commands/start)
+- [rename](/commands/rename)
+- [publish](/commands/publish)

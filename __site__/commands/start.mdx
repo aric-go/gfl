@@ -1,0 +1,97 @@
+---
+title: start
+description: 从基础分支创建新的功能分支
+---
+
+# start
+
+创建一个功能分支并立即切换过去。分支基于远程基础分支创建，名称由配置的前缀、昵称和大小写在格式自动生成。
+
+别名：`s`
+
+## 语法
+
+```bash
+gfl start <feature-name> [flags]
+gfl s <feature-name>
+```
+
+## 参数
+
+| 参数 | 别名 | 说明 |
+|------|------|------|
+| `--base` | `-b` | 指定基础分支；特殊值 `@` 表示以当前分支为基础 |
+
+`<feature-name>` 支持冒号写法 `动作:名称`：
+
+- `fix:login-error` → 使用 `fixPrefix`（默认 `fix`）作为前缀
+- `hotfix:panic` → 使用 `hotfixPrefix`（默认 `hotfix`）作为前缀
+- `login-error`（无冒号）→ 默认 `feature` 前缀
+
+## 执行流程
+
+1. `git fetch origin`，确保远程信息最新
+2. 校验基础分支在远程存在
+3. `git checkout -b <branch> origin/<base>`
+
+基础分支优先级：`--base` 参数 > 当前分支（当 `--base=@`）> `config.DevBaseBranch`。
+
+## 使用示例
+
+**默认从开发分支创建**
+
+```bash
+# 配置 nickname: afei, devBaseBranch: dev
+gfl start user-authentication
+# 创建并切换到 feature/afei/user-authentication
+# 基于 origin/dev
+```
+
+**指定其他基础分支**
+
+```bash
+gfl s hotfix-check -b release/1.2.0
+# 创建 feature/afei/hotfix-check，基于 origin/release/1.2.0
+```
+
+**以当前分支为基础继续开发**
+
+```bash
+gfl s follow-up --base @
+# 基于当前所在的分支创建新分支
+```
+
+**用冒号指定分支类型**
+
+```bash
+gfl s fix:login-validation
+# 创建 fix/afei/login-validation
+
+gfl s hotfix:memory-leak
+# 创建 hotfix/afei/memory-leak
+```
+
+**配合大小写格式**
+
+```yaml
+# .gfl.config.yml
+branchCaseFormat: kebab
+```
+
+```bash
+gfl s UserProfilePage
+# 创建 feature/afei/user-profile-page
+```
+
+## 注意
+
+- 基础分支必须存在于 `origin`，本地新分支不会被接受
+- `--base @` 时当前分支必须已推送到远程，否则会报错
+- 分支描述部分会以 `branchCaseFormat` 转换，前缀与昵称保持原样
+
+## 相关
+
+- [bugfix](/commands/bugfix)
+- [hotfix](/commands/hotfix)
+- [checkout](/commands/checkout)
+- [配置](/configuration)

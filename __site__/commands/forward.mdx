@@ -1,0 +1,87 @@
+---
+title: forward
+description: 通过 GitHub CLI 将生产分支同步到开发分支
+---
+
+# forward
+
+使用 GitHub CLI 创建一条从生产分支到开发分支的 Pull Request，把生产环境的变更「转发」回开发分支。与 `gfl pr --sync` 的本地合并不同，`forward` 走 PR 代码审查流程。
+
+别名：`fwd`
+
+## 语法
+
+```bash
+gfl forward [flags]
+gfl fwd [flags]
+```
+
+## 参数
+
+| 参数 | 别名 | 说明 |
+|------|------|------|
+| `--title` | `-t` | PR 标题 |
+| `--body` | `-b` | PR 描述 |
+
+## 执行流程
+
+1. 校验 `productionBranch` 与 `devBaseBranch` 不同
+2. `git fetch origin`
+3. 检查远程存在 `origin/<devBaseBranch>` 与 `origin/<productionBranch>`
+4. 调用 `gh pr create --base <devBaseBranch> --head <productionBranch> --title ... --body ...`
+
+默认标题与描述包含当前时间戳和 gfl 链接：
+
+```text
+chore: forward main to dev (2026-12-16 Wed 21:30)
+```
+
+```text
+✨ Automated forward from `main` to `dev`.
+
+_Powered by [gfl](https://github.com/aric-go/gfl) 🚀_
+```
+
+## 前置条件
+
+- 已安装 [GitHub CLI](https://cli.github.com/)
+- 已执行 `gh auth login` 完成认证
+- `devBaseBranch` 与 `productionBranch` 配置为不同值
+- 两个分支都已存在于远程
+
+## 使用示例
+
+**基本用法**
+
+```bash
+gfl forward
+# 创建 main -> dev 的 PR，使用默认标题和描述
+```
+
+**自定义标题和描述**
+
+```bash
+gfl fwd -t "Sync release changes" -b "Forwarding release branch changes to dev"
+```
+
+**完整热修复收尾**
+
+```bash
+gfl hf security-patch
+gfl p
+gfl pr
+# 合并到生产后：
+gfl fwd
+# 生成 main -> dev 的 PR，等待审查合并
+```
+
+## 注意
+
+- `forward` 依赖 `gh`，GitLab 场景请改用 [`pr --sync`](/commands/pr)
+- 该命令只创建 PR，不会本地合并代码
+
+## 相关
+
+- [pr](/commands/pr)
+- [hotfix](/commands/hotfix)
+- [工作流](/workflows)

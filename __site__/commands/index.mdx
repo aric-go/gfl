@@ -1,0 +1,76 @@
+---
+title: 命令参考
+description: GFL 全部命令概览，点击命令查看详细说明与使用示例
+---
+
+# 命令参考
+
+GFL 提供 20 个命令，覆盖分支管理、PR/MR、版本发布与仓库维护。每个命令都有独立页面，包含参数、执行流程与多个使用示例。
+
+## 全局参数
+
+所有命令都支持以下参数：
+
+| 参数 | 别名 | 说明 |
+|------|------|------|
+| `--confirm` | `-y` | 跳过危险操作的交互确认 |
+| `--debug` | `-d` | 输出详细执行信息 |
+| `--help` | `-h` | 显示命令帮助 |
+| `--version` | `-v` | 显示版本信息 |
+
+## 配置与信息
+
+| 命令 | 别名 | 作用 |
+|------|------|------|
+| [init](/commands/init) | — | 初始化配置文件 |
+| [config](/commands/config) | `c` | 查看生效配置与来源 |
+| [info](/commands/info) | `i` | 显示仓库当前状态 |
+| [restore](/commands/restore) | `r` | 恢复文件到 HEAD 状态 |
+
+## 分支创建与切换
+
+| 命令 | 别名 | 作用 |
+|------|------|------|
+| [start](/commands/start) | `s` | 创建功能分支 |
+| [bugfix](/commands/bugfix) | `b`、`fix` | 创建缺陷修复分支 |
+| [hotfix](/commands/hotfix) | `hf`、`hot` | 从生产分支创建热修复分支 |
+| [checkout](/commands/checkout) | `co` | 交互式切换本地分支 |
+| [copy](/commands/copy) | `cp` | 从当前分支复制新分支 |
+| [rename](/commands/rename) | `mv` | 重命名本地/远程分支 |
+| [sync](/commands/sync) | `up` | 同步远程引用 |
+
+## 提交与代码审查
+
+| 命令 | 别名 | 作用 |
+|------|------|------|
+| [publish](/commands/publish) | `p` | 推送当前分支并建立上游 |
+| [pr](/commands/pr) | `mr` | 打开 PR / MR 页面或同步分支 |
+| [forward](/commands/forward) | `fwd` | 用 gh 将生产分支同步回开发分支 |
+| [rebase](/commands/rebase) | `rb` | 变基到开发基础分支 |
+| [squash](/commands/squash) | `sq` | 压缩提交并强制推送 |
+| [sweep](/commands/sweep) | `clean`、`rm` | 按关键词清理分支 |
+
+## 版本发布
+
+| 命令 | 别名 | 作用 |
+|------|------|------|
+| [release](/commands/release) | `rl` | 创建发布分支 |
+| [tag](/commands/tag) | `t` | 创建版本标签与 Release |
+| [bump](/commands/bump) | `bp` | 递增 npm 版本并提交 |
+
+## 环境变量
+
+| 变量 | 说明 |
+|------|------|
+| `GFL_CONFIG_FILE` | 指定自定义配置文件路径 |
+
+```bash
+export GFL_CONFIG_FILE=/path/to/custom-config.yml
+gfl start new-feature
+```
+
+## 相关
+
+- [PR 与目标分支](/pr)：目标分支自动推断规则
+- [配置](/configuration)：配置字段与优先级
+- [工作流](/workflows)：功能开发、热修复与发布流程

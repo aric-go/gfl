@@ -1,0 +1,23 @@
+[
+  { "type": "file", "name": "index", "label": "总览" },
+  { "type": "file", "name": "init", "label": "init 初始化" },
+  { "type": "file", "name": "config", "label": "config 配置" },
+  { "type": "file", "name": "start", "label": "start 功能分支" },
+  { "type": "file", "name": "bugfix", "label": "bugfix 修复分支" },
+  { "type": "file", "name": "hotfix", "label": "hotfix 热修复" },
+  { "type": "file", "name": "checkout", "label": "checkout 切换分支" },
+  { "type": "file", "name": "publish", "label": "publish 发布分支" },
+  { "type": "file", "name": "pr", "label": "pr 创建 PR" },
+  { "type": "file", "name": "forward", "label": "forward 同步分支" },
+  { "type": "file", "name": "rebase", "label": "rebase 变基" },
+  { "type": "file", "name": "squash", "label": "squash 压缩提交" },
+  { "type": "file", "name": "rename", "label": "rename 重命名" },
+  { "type": "file", "name": "copy", "label": "copy 复制分支" },
+  { "type": "file", "name": "sync", "label": "sync 同步远程" },
+  { "type": "file", "name": "release", "label": "release 发布版本" },
+  { "type": "file", "name": "tag", "label": "tag 版本标签" },
+  { "type": "file", "name": "bump", "label": "bump 递增版本" },
+  { "type": "file", "name": "sweep", "label": "sweep 清理分支" },
+  { "type": "file", "name": "info", "label": "info 仓库信息" },
+  { "type": "file", "name": "restore", "label": "restore 恢复文件" }
+]

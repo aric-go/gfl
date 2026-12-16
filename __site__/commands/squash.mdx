@@ -1,0 +1,93 @@
+---
+title: squash
+description: 合并多个提交为一个并强制推送
+---
+
+# squash
+
+把指定提交（含）到 `HEAD` 的所有提交压成一个提交，然后通过 `git push --force-with-lease` 更新远程分支。适合在提 PR 前整理提交历史。
+
+别名：`sq`
+
+## 语法
+
+```bash
+gfl squash <commit>
+gfl sq <commit> [flags]
+```
+
+## 参数
+
+| 参数 | 别名 | 说明 |
+|------|------|------|
+| `--message` | `-m` | 指定合并后的提交信息（非交互式） |
+| `--edit` | — | 交互式编辑合并后的提交信息 |
+| `--no-push` | — | 仅本地合并，不强制推送 |
+
+`--edit` 与 `--message` 不能同时使用。
+
+## 前置校验
+
+执行前会依次检查：
+
+- 当前目录是 Git 仓库
+- 工作目录干净
+- 没有正在进行的 rebase
+- `<commit>` 是有效提交且是当前分支的祖先
+- 不在 detached HEAD 状态
+- 当前分支有上游分支（除非 `--no-push`）
+
+合并数量与目标分支会显示并请求确认，加全局 `-y` / `--confirm` 可跳过。
+
+## 执行流程
+
+1. 校验上述条件
+2. 通过临时 `GIT_SEQUENCE_EDITOR` 把后续 `pick` 改为 `fixup`（`--edit` 时为 `squash`）
+3. `git rebase -i <commit>~`，失败时自动 `git rebase --abort`
+4. 若指定 `-m`，执行 `git commit --amend -m`
+5. `git push --force-with-lease`（除非 `--no-push`）
+
+## 使用示例
+
+**先查看要合并的提交**
+
+```bash
+git log --oneline abc1234..HEAD
+```
+
+**交互式确认合并**
+
+```bash
+gfl squash abc1234
+# 显示合并数量与分支，输入 y 确认
+```
+
+**指定提交信息，非交互式**
+
+```bash
+gfl sq abc1234 -m "feat: add homework page" -y
+```
+
+**交互式编辑提交信息**
+
+```bash
+gfl sq abc1234 --edit
+```
+
+**只在本地合并，稍后手动推送**
+
+```bash
+gfl sq abc1234 --no-push
+```
+
+## 注意
+
+- 需要上游分支：先执行 [`gfl p`](/commands/publish)
+- 使用 `--force-with-lease` 比 `--force` 更安全，能检测远程是否被他人更新
+- `--edit` 会打开编辑器，保留所有原始 message 供编辑
+
+## 相关
+
+- [publish](/commands/publish)
+- [rebase](/commands/rebase)
+- [工作流](/workflows)

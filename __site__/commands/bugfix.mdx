@@ -1,0 +1,60 @@
+---
+title: bugfix
+description: 从开发分支创建缺陷修复分支
+---
+
+# bugfix
+
+创建一个修复分支并切换过去，基于 `origin/<devBaseBranch>`。与 `hotfix` 的区别是起点为开发分支，适用于非紧急的缺陷修复。
+
+别名：`b`、`fix`
+
+## 语法
+
+```bash
+gfl bugfix <bug-name>
+gfl fix <bug-name>
+gfl b <bug-name>
+```
+
+## 执行流程
+
+1. `git fetch origin`
+2. `git checkout -b fix/<nickname>/<name> origin/<devBaseBranch>`
+
+## 使用示例
+
+**基本用法**
+
+```bash
+# 配置 nickname: afei, devBaseBranch: dev
+gfl bugfix login-validation
+# 创建 fix/afei/login-validation，基于 origin/dev
+```
+
+**使用短别名**
+
+```bash
+gfl fix cart-total-wrong
+gfl b cart-total-wrong
+```
+
+**后续提交与发布**
+
+```bash
+gfl fix login-validation
+git commit -am "fix: correct login validation"
+gfl p
+gfl pr
+```
+
+## 注意
+
+- 分支名遵循 `branchCaseFormat` 配置，仅转换描述部分
+- 需要修复生产环境紧急问题时使用 [`hotfix`](/commands/hotfix)，它从生产分支创建
+
+## 相关
+
+- [start](/commands/start)
+- [hotfix](/commands/hotfix)
+- [配置](/configuration)

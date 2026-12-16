@@ -1,0 +1,52 @@
+---
+title: rebase
+description: 将当前分支变基到开发基础分支
+---
+
+# rebase
+
+把当前分支变基到 `origin/<devBaseBranch>` 的最新状态，用于同步开发分支的进展而不产生合并提交。
+
+别名：`rb`
+
+## 语法
+
+```bash
+gfl rebase
+gfl rb
+```
+
+## 执行流程
+
+1. 读取配置中的 `devBaseBranch`（无配置时用 `dev`）
+2. 若当前分支就是目标分支，提示无需 rebase 并返回
+3. 执行 `git rebase origin/<devBaseBranch>`
+
+## 使用示例
+
+**同步最新开发分支**
+
+```bash
+git checkout feature/afei/login
+gfl rb
+# 等价于 git rebase origin/dev
+```
+
+**rebase 后发布**
+
+```bash
+gfl rb
+gfl p          # 变基后需要 force push 时，配合 squash 使用
+```
+
+## 注意
+
+- 变基会改写提交历史，已推送的分支可能需要强制推送
+- 工作区有未提交更改时 Git 会拒绝变基，请先提交或暂存
+- 解决冲突后需 `git rebase --continue`，Abort 用 `git rebase --abort`
+
+## 相关
+
+- [squash](/commands/squash)
+- [sync](/commands/sync)
+- [配置](/configuration)

@@ -1,0 +1,80 @@
+---
+title: bump
+description: 递增 npm 版本并提交变更（不推送）
+---
+
+# bump
+
+通过 `pnpm version` 递增项目版本，同步 Go 命令版本常量，并提交变更。与 `release` / `tag` 不同，`bump` 面向 Node 侧版本管理，且**不推送**。
+
+别名：`bp`
+
+## 语法
+
+```bash
+gfl bump [type] [flags]
+gfl bp [type]
+```
+
+## 参数
+
+| 参数 | 说明 |
+|------|------|
+| `[type]` | 版本类型：`patch`（默认）、`minor`、`major`、`premajor`、`preminor`、`prepatch`、`prerelease` |
+| `--preid` | 预发布标识，如 `beta`、`rc` |
+
+## 行为
+
+1. `pnpm version <type> --no-git-tag-version [--preid <id>]`
+2. 读取新的 `package.json` 版本
+3. 若存在 `cmd/root.go`，同步其中的 `Version` 字段
+4. `git add package.json`（及 `cmd/root.go`）
+5. `git commit -m "chore(release): v<version> [gfl]"`
+6. 不执行 push
+
+预发布类型要求 `--preid`；对 `major` / `minor` / `patch` 传入 `--preid` 会自动映射为 `premajor` / `preminor` / `prepatch`。
+
+## 使用示例
+
+**递增补丁版本**
+
+```bash
+gfl bump
+# 或
+gfl bp patch
+```
+
+**递增次版本**
+
+```bash
+gfl bp minor
+```
+
+**创建预发布版本**
+
+```bash
+gfl bump minor --preid beta
+# 映射为 preminor，生成如 1.3.0-beta.0
+```
+
+```bash
+gfl bp prerelease --preid rc
+```
+
+**预发布类型缺少 preid 时报错**
+
+```bash
+gfl bp prerelease
+# 报错：type "prerelease" requires --preid
+```
+
+## 注意
+
+- 依赖 `pnpm`，且当前目录需有 `package.json`
+- 只提交不推送，需要手动 `git push`
+- 与 [`release`](/commands/release) / [`tag`](/commands/tag) 是两套版本流程：前者操作 Git 标签，后者操作 npm 版本
+
+## 相关
+
+- [release](/commands/release)
+- [tag](/commands/tag)

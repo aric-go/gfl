@@ -1,0 +1,71 @@
+---
+title: rename
+description: 重命名本地和/或远程分支
+---
+
+# rename
+
+重命名分支，可同时处理本地与远程。不指定范围标志时默认只重命名本地分支。
+
+别名：`mv`
+
+## 语法
+
+```bash
+gfl rename <old-branch> <new-branch> [flags]
+gfl mv <old-branch> <new-branch>
+```
+
+## 参数
+
+| 参数 | 别名 | 说明 |
+|------|------|------|
+| `--local` | `-l` | 重命名本地分支 |
+| `--remote` | `-r` | 处理远程分支 |
+| `--delete` | `-d` | 远程操作时删除旧分支 |
+
+范围标志默认为本地：若 `--local` 与 `--remote` 都未指定，按 `--local` 处理。
+
+## 行为
+
+- **本地重命名**：若当前正处在被重命名的分支，会先切换到 `main`（不存在则 `master`），再执行 `git branch -m`
+- **远程重命名**：推送新分支到远程（`git push origin -u <new>`）；带 `--delete` 时额外删除旧远程分支
+- 未加全局 `--confirm` / `-y` 时，只打印将要执行的操作（dry-run），不会真正修改
+
+## 使用示例
+
+**重命名本地分支**
+
+```bash
+gfl rename feature/old-name feature/new-name
+# 只改本地，dry-run 模式（加 -y 才真正执行）
+```
+
+**真正执行本地重命名**
+
+```bash
+gfl mv feature/old-name feature/new-name -y
+```
+
+**同时重命名本地与远程，并删除旧远程分支**
+
+```bash
+gfl rename feature/old-name feature/new-name -l -r -d -y
+```
+
+**只处理远程**
+
+```bash
+gfl mv feature/old-name feature/new-name -r -d -y
+```
+
+## 注意
+
+- 远程删除与推送都会修改远程引用，请确认权限与协作影响
+- 当前分支重命名时会自动切到 `main` / `master`，操作后注意当前分支已变化
+
+## 相关
+
+- [copy](/commands/copy)
+- [checkout](/commands/checkout)
+- [sweep](/commands/sweep)

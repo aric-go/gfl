@@ -1,0 +1,73 @@
+---
+title: hotfix
+description: 从生产分支创建热修复分支
+---
+
+# hotfix
+
+创建一个热修复分支并切换过去，基于 `origin/<productionBranch>`。用于修复生产环境的紧急问题。
+
+别名：`hf`、`hot`
+
+## 语法
+
+```bash
+gfl hotfix <hotfix-name>
+gfl hf <hotfix-name>
+gfl hot <hotfix-name>
+```
+
+## 执行流程
+
+1. `git fetch origin`
+2. `git checkout -b hotfix/<nickname>/<name> origin/<productionBranch>`
+
+与 [`bugfix`](/commands/bugfix) 的唯一区别是起点分支：这里从生产分支（默认 `main`）创建。
+
+## 使用示例
+
+**基本用法**
+
+```bash
+# 配置 nickname: afei, productionBranch: main
+gfl hotfix security-patch
+# 创建 hotfix/afei/security-patch，基于 origin/main
+```
+
+**使用短别名**
+
+```bash
+gfl hf v1.2.1-memory-leak
+gfl hot critical-login-bug
+```
+
+**完整热修复流程**
+
+```bash
+# 1. 创建分支
+gfl hf security-patch
+
+# 2. 修复并提交
+git commit -am "hotfix: patch security vulnerability"
+
+# 3. 推送分支
+gfl p
+
+# 4. 提 PR（热修复分支按默认规则指向 devBaseBranch）
+gfl pr
+
+# 5. 将生产分支的变更同步回开发分支（二选一）
+gfl pr --sync      # 本地合并并推送
+gfl fwd            # 通过 gh 创建 PR，走代码审查
+```
+
+## 注意
+
+- `hotfix` 分支与其他分支一样，`gfl pr` 默认目标是 `devBaseBranch`；若要直接指向生产分支，显式指定：`gfl pr main`
+- 生产分支名由配置 `productionBranch` 决定，不写死 `main`
+
+## 相关
+
+- [bugfix](/commands/bugfix)
+- [forward](/commands/forward)
+- [PR 与目标分支](/pr)

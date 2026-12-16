@@ -1,0 +1,67 @@
+---
+title: info
+description: 以信息框显示仓库当前状态
+---
+
+# info
+
+以 ASCII 信息框展示当前仓库的关键状态，便于快速了解分支、工作区与身份配置。
+
+别名：`i`
+
+## 语法
+
+```bash
+gfl info
+gfl i
+```
+
+## 显示内容
+
+| 项 | 说明 |
+|----|------|
+| 当前分支 | `git rev-parse` 得到的分支名 |
+| 跟踪分支 | 上游分支，未设置时显示「未跟踪」 |
+| 相对位置 | 领先 / 落后上游的提交数，或与远程同步 |
+| 工作目录 | 干净 / 有未提交更改 |
+| 远程仓库 | `origin` 的 URL |
+| 用户名 / 邮箱 | Git 配置的用户身份 |
+
+## 使用示例
+
+**查看仓库状态**
+
+```bash
+$ gfl info
+```
+
+典型输出：
+
+```text
+┌─────────────────────────────────────────┐
+│ 📍 当前分支: feature/afei/login           │
+│ 🔗 跟踪分支: origin/feature/afei/login    │
+│ 📊 相对位置: ✓ 与远程同步                 │
+│ ✅ 工作目录: ✅ 干净                      │
+│ 🌐 远程仓库: git@github.com:aric-go/gfl.git │
+│ 👤 用户名: afei                          │
+│ 📧 邮箱: afei@example.com                │
+└─────────────────────────────────────────┘
+```
+
+**发布前确认状态**
+
+```bash
+gfl i
+gfl p
+```
+
+## 注意
+
+- `info` 只读，不修改仓库
+- 「相对位置」需要存在上游分支才有意义；先执行 [`publish`](/commands/publish)
+
+## 相关
+
+- [config](/commands/config)
+- [publish](/commands/publish)

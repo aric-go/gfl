@@ -1,0 +1,68 @@
+---
+title: restore
+description: 将文件或目录恢复到 HEAD 状态
+---
+
+# restore
+
+把指定路径的暂存区与工作区内容恢复到 `HEAD`，本质执行 `git restore --source=HEAD --staged --worktree -- <path>`。
+
+别名：`r`
+
+## 语法
+
+```bash
+gfl restore [path...] [flags]
+gfl r [path...]
+```
+
+## 参数
+
+| 参数 | 说明 |
+|------|------|
+| `[path...]` | 一个或多个文件或目录；不传时作用于当前目录 `.` |
+| `--confirm` / `-y` | 真正执行恢复；不加时只预览 |
+
+## 行为
+
+- 未加 `-y`：dry-run，检查路径是否有变化并打印将要执行的操作
+- 加 `-y`：执行 `git restore`，同时重置暂存区与工作区
+- 路径不存在或不在 Git 仓库中时报错
+
+## 使用示例
+
+**先预览将恢复的文件**
+
+```bash
+gfl restore src/config.go
+# 打印将要恢复的绝对路径，不真正执行
+```
+
+**恢复单个文件**
+
+```bash
+gfl r src/config.go -y
+```
+
+**恢复多个路径**
+
+```bash
+gfl restore src/a.go src/b.go -y
+```
+
+**恢复整个当前目录**
+
+```bash
+gfl r -y
+# 等价于对所有路径执行 git restore --source=HEAD --staged --worktree
+```
+
+## 注意
+
+- 该操作会丢弃暂存区与工作区的未提交更改，不可撤销，请谨慎
+- 加 `-y` 才会真正执行；不加时是安全的预览模式
+
+## 相关
+
+- [checkout](/commands/checkout)
+- [info](/commands/info)

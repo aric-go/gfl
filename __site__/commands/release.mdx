@@ -1,0 +1,76 @@
+---
+title: release
+description: 基于最新版本创建发布分支
+---
+
+# release
+
+读取最新的语义化标签，计算新版本号，创建并推送发布分支 `releases/release-<version>`。
+
+别名：`rl`
+
+## 语法
+
+```bash
+gfl release [flags]
+gfl rl [flags]
+```
+
+## 参数
+
+| 参数 | 别名 | 说明 |
+|------|------|------|
+| `--type` | `-t` | 版本类型：`patch`（默认）、`minor`、`major` |
+| `--hotfix` | `-x` | 从 `productionBranch` 而非 `devBaseBranch` 创建分支 |
+
+## 版本递增规则
+
+| 类型 | 变化 |
+|------|------|
+| `patch` | `v1.2.3` → `v1.2.4` |
+| `minor` | `v1.2.3` → `v1.3.0` |
+| `major` | `v1.2.3` → `v2.0.0` |
+
+## 执行流程
+
+1. 从标签计算最新版本号并递增
+2. `git fetch origin`
+3. `git checkout -b releases/release-<version> origin/<base>`
+4. `git push -u origin releases/release-<version>`
+
+基础分支默认是 `devBaseBranch`；带 `--hotfix` 时为 `productionBranch`。
+
+## 使用示例
+
+**默认补丁版本**
+
+```bash
+gfl release
+# 创建 releases/release-v1.2.4，基于 origin/dev
+```
+
+**指定版本类型**
+
+```bash
+gfl rl --type minor
+gfl release -t major
+```
+
+**热修复发布分支**
+
+```bash
+gfl release --hotfix
+gfl rl -x
+# 创建 releases/release-v1.2.4，基于 origin/main
+```
+
+## 注意
+
+- 版本号来自 Git 标签，需先有合法的 `vX.Y.Z` 标签
+- 发布分支创建后还需 [`tag`](/commands/tag) 来打标签并生成 Release
+
+## 相关
+
+- [tag](/commands/tag)
+- [bump](/commands/bump)
+- [工作流](/workflows)

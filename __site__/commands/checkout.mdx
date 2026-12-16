@@ -1,0 +1,55 @@
+---
+title: checkout
+description: 交互式切换本地分支
+---
+
+# checkout
+
+通过交互式列表选择并切换本地分支，无需记忆完整分支名。
+
+别名：`co`
+
+## 语法
+
+```bash
+gfl checkout [filter]
+gfl co [filter]
+```
+
+## 参数
+
+| 参数 | 说明 |
+|------|------|
+| `[filter]` | 可选关键词，只列出名称包含该关键词的本地分支 |
+
+## 使用示例
+
+**交互式选择分支**
+
+```bash
+gfl checkout
+# 显示本地分支列表，方向键选择，回车确认
+```
+
+**按关键词过滤**
+
+```bash
+gfl co feature
+# 只列出名称包含 feature 的本地分支
+```
+
+```bash
+gfl checkout afei
+# 只列出包含昵称 afei 的分支
+```
+
+## 注意
+
+- 列表只包含**本地分支**，远程分支需先 checkout 到本地才会显示
+- 分支用 [`start`](/commands/start) / [`copy`](/commands/copy) 创建后即可在这里快速切换
+
+## 相关
+
+- [start](/commands/start)
+- [rename](/commands/rename)
+- [sweep](/commands/sweep)

@@ -1,0 +1,68 @@
+---
+title: config
+description: 查看当前生效配置及来源
+---
+
+# config
+
+以表格形式展示合并后的最终配置、每个字段的来源，以及检测到的配置文件列表。`config` 是只读命令，不提供 `show` / `validate` / `reset` 子命令。
+
+别名：`c`
+
+## 语法
+
+```bash
+gfl config
+gfl c
+```
+
+## 输出内容
+
+1. **最终配置表**：字段名、生效值、来源
+2. **配置文件列表**：检测到的全局 / 本地 / 自定义配置
+3. **优先级说明**：Custom > Local > Global > Default
+
+来源以颜色区分：红色 Custom、黄色 Local、蓝色 Global、青色 Default。
+
+## 使用示例
+
+**查看完整配置**
+
+```bash
+$ gfl config
+```
+
+典型输出包含以下字段：
+
+```text
+debug             false    Global Config
+devBaseBranch     dev      Global Config
+productionBranch  main     Global Config
+nickname          afei     Local Config
+featurePrefix     feature  Default
+fixPrefix         fix      Default
+hotfixPrefix      hotfix   Default
+branchCaseFormat  original Default
+platform          github   Default
+```
+
+**排查配置为何未生效**
+
+```bash
+# 1. 查看来源
+gfl config
+
+# 2. 若来源是 Default 而非预期文件，检查文件是否被识别
+#    在 Git 仓库子目录执行时，配置从仓库根目录查找
+```
+
+**配合自定义配置文件**
+
+```bash
+GFL_CONFIG_FILE=/path/to/ci.yml gfl config
+```
+
+## 相关
+
+- [配置](/configuration)
+- [init](/commands/init)

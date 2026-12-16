@@ -1,0 +1,70 @@
+---
+title: init
+description: 初始化 GFL 配置文件
+---
+
+# init
+
+在当前仓库根目录生成两份配置文件：团队共享的 `.gfl.config.yml` 与个人覆盖用的 `.gfl.config.local.yml`。配置模板内置于二进制中，生成时会保留注释。
+
+## 语法
+
+```bash
+gfl init [flags]
+```
+
+## 参数
+
+| 参数 | 别名 | 说明 |
+|------|------|------|
+| `--force` | `-f` | 覆盖已存在的配置文件 |
+| `--nickname` | `-n` | 同时写入本地配置的昵称 |
+
+## 行为
+
+1. 写入 `.gfl.config.yml`（团队共享，不加入 `.gitignore`）
+2. 写入 `.gfl.config.local.yml`（个人配置，自动加入 `.gitignore`）
+3. 传入 `--nickname` 时，本地配置只包含该昵称；否则复制默认模板
+4. 配置文件已存在且未指定 `--force` 时拒绝覆盖
+
+## 使用示例
+
+**基本初始化**
+
+```bash
+cd your-project
+gfl init
+```
+
+**初始化并设置昵称**
+
+```bash
+gfl init --nickname afei
+# 等价于
+gfl init -n afei
+```
+
+生成的 `.gfl.config.local.yml`：
+
+```yaml
+nickname: afei
+```
+
+**强制覆盖已有配置**
+
+```bash
+gfl init --force
+# 或
+gfl init -f --nickname myname
+```
+
+## 注意
+
+- `init` 只生成配置，不会修改 Git 历史或远程分支
+- 本地配置被写入 `.gitignore`，适合放个人昵称与调试开关
+- 初始化后用 [`gfl config`](/commands/config) 确认生效值与来源
+
+## 相关
+
+- [配置](/configuration)
+- [config](/commands/config)
