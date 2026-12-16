@@ -87,31 +87,41 @@ gfl sweep feature --confirm
 
 ```bash
 $ gfl -h
-GFL - GitHub Flow CLI
+GitHub Flow CLI
 
 Usage:
   gfl [flags]
   gfl [command]
 
 Available Commands:
-  checkout    交互式的git分支切换 (alias: co)
+  bugfix      Start a bug fix branch(alias: b, fix)
+  bump        Bump npm version and commit package.json and cmd/root.go (no push) (alias: bp)
+  checkout    Interactive git branch switching (alias: co)
   completion  Generate the autocompletion script for the specified shell
+  config      View current configuration(alias: c)
+  copy        Copy current branch to new branch(alias: cp)
+  fetch       Fetch remote repository and update all remote references
   help        Help about any command
-  hotfix      开始一个hotfix分支 (alias: hf)
-  init        初始化 Github Flow 配置
-  publish     发布当前分支 (alias: p)
-  release     创建发布版本
-  pr          创建 Pull Request (alias: rv)
-  start       开始一个新功能 (alias: s)
-  sweep       清理包含特定关键词的分支 (alias: clean, rm)
-  sync        同步远程仓库
-  squash      将多个 commit 合并为一个并强制推送 (alias: sq)
-  tag         创建版本标签
-  version     获取程序版本
+  hotfix      Start a hotfix branch(alias: hf, hot)
+  info        Display repository info(alias: i)
+  init        Initialize Github Flow configuration
+  pr          Create a pull request / merge request (alias: mr)
+  publish     Publish current branch (alias: p)
+  rebase      Rebase current branch to configured development main branch(alias: rb)
+  release     Create GitHub release(alias: rl)
+  rename      Rename a branch (supports local and remote)(alias: mv)
+  restore     Restore files to unmodified state(alias: r)
+  squash      Squash commits into one and force push (alias: sq)
+  start       Start a new feature (alias: s)
+  sweep       Clean branches containing specific keywords (alias: clean, rm)
+  sync        Sync production branch back to dev branch via PR
+  tag         Create Git tag version(alias: t)
 
 Flags:
+  -y, --confirm   Confirm operation
+  -d, --debug     Enable debug mode
   -h, --help      help for gfl
-  -v, --version   show version
+  -v, --version   version for gfl
 
 Use "gfl [command] --help" for more information about a command.
 ```
