@@ -151,9 +151,9 @@ zh-CN:
     updating: " 获取远程仓库中...\n"
     sync_success: "成功更新远程仓库引用。"
 
-  # Forward command
-  forward:
-    short: "将 main 分支 forward 到 dev 分支(alias: fwd)"
+  # Sync command
+  sync:
+    short: "通过 PR 将生产分支同步回开发分支"
     same_branch_error: "开发分支和发布分支不能相同，请检查配置文件"
     syncing: " 正在同步远程分支...\n"
     sync_error: "同步远程分支失败: %v"
@@ -483,9 +483,9 @@ en-US:
     updating: " Fetching from remote repository...\n"
     sync_success: "Successfully updated remote repository references."
 
-  # Forward command
-  forward:
-    short: "Forward main branch to dev branch via PR(alias: fwd)"
+  # Sync command
+  sync:
+    short: "Sync production branch back to dev branch via PR"
     same_branch_error: "Development branch and production branch cannot be the same, please check configuration"
     syncing: " Syncing remote branches...\n"
     sync_error: "Failed to sync remote branches: %v"

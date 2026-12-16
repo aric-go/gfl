@@ -8,7 +8,7 @@
   { "type": "file", "name": "checkout", "label": "checkout 切换分支" },
   { "type": "file", "name": "publish", "label": "publish 发布分支" },
   { "type": "file", "name": "pr", "label": "pr 创建 PR" },
-  { "type": "file", "name": "forward", "label": "forward 同步分支" },
+  { "type": "file", "name": "sync", "label": "sync 同步分支" },
   { "type": "file", "name": "rebase", "label": "rebase 变基" },
   { "type": "file", "name": "squash", "label": "squash 压缩提交" },
   { "type": "file", "name": "rename", "label": "rename 重命名" },

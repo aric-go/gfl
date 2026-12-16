@@ -54,7 +54,7 @@ export default defineConfig({
             items: [
               { text: 'publish · 发布分支', link: '/commands/publish' },
               { text: 'pr · 创建 PR', link: '/commands/pr' },
-              { text: 'forward · 同步分支', link: '/commands/forward' },
+              { text: 'sync · 同步分支', link: '/commands/sync' },
               { text: 'rebase · 变基', link: '/commands/rebase' },
               { text: 'squash · 压缩提交', link: '/commands/squash' },
               { text: 'sweep · 清理分支', link: '/commands/sweep' },
