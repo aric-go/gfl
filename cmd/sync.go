@@ -78,11 +78,11 @@ var syncCmd = &cobra.Command{
 			prBody = fmt.Sprintf("✨ Automated sync from `%s` to `%s`.\n\n_Powered by [gfl](https://github.com/aric-go/gfl) 🚀_", config.ProductionBranch, config.DevBaseBranch)
 		}
 
-		// Branch by platform: GitHub creates the PR directly via gh CLI,
-		// GitLab opens a prefilled MR creation page in the browser.
+		// Branch by platform: GitHub creates the PR via gh CLI,
+		// GitLab creates the MR via glab CLI (both are automatic).
 		if utils.GetPlatform() == "gitlab" {
-			if err := utils.CreateMr(config.DevBaseBranch, config.ProductionBranch, prTitle, prBody); err != nil {
-				utils.Errorf(str.GetPath("sync.open_mr_error"), err)
+			if err := utils.RunCommandWithArgs("glab", utils.GlabMrCreateArgs(config.DevBaseBranch, config.ProductionBranch, prTitle, prBody), str.GetPath("sync.creating_mr")); err != nil {
+				utils.Errorf(str.GetPath("sync.create_mr_error"), err)
 				return
 			}
 			utils.Successf(str.GetPath("sync.gitlab_success"), config.ProductionBranch, config.DevBaseBranch)

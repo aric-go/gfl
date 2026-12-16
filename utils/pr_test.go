@@ -77,3 +77,41 @@ func TestGitlabMrUrlWithDetails(t *testing.T) {
 		}
 	})
 }
+
+func TestGlabMrCreateArgs(t *testing.T) {
+	t.Run("builds full glab mr create args", func(t *testing.T) {
+		got := GlabMrCreateArgs("dev", "main", "chore: sync main to dev", "sync body")
+		want := []string{
+			"mr", "create",
+			"--source-branch", "main",
+			"--target-branch", "dev",
+			"--title", "chore: sync main to dev",
+			"--description", "sync body",
+			"--push=false", "--yes",
+		}
+		assertArgsEqual(t, got, want)
+	})
+
+	t.Run("omits title and description when empty", func(t *testing.T) {
+		got := GlabMrCreateArgs("develop", "release/1.0", "", "")
+		want := []string{
+			"mr", "create",
+			"--source-branch", "release/1.0",
+			"--target-branch", "develop",
+			"--push=false", "--yes",
+		}
+		assertArgsEqual(t, got, want)
+	})
+}
+
+func assertArgsEqual(t *testing.T, got, want []string) {
+	t.Helper()
+	if len(got) != len(want) {
+		t.Fatalf("args length = %d, want %d; got %v", len(got), len(want), got)
+	}
+	for i := range want {
+		if got[i] != want[i] {
+			t.Errorf("args[%d] = %q, want %q (full: %v)", i, got[i], want[i], got)
+		}
+	}
+}

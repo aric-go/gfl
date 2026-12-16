@@ -162,8 +162,9 @@ zh-CN:
     creating_pr: " 正在创建 PR...\n"
     create_pr_error: "创建 PR 失败: %v"
     success: "成功创建 PR: %s -> %s"
-    open_mr_error: "打开 MR 创建页面失败: %v"
-    gitlab_success: "已打开 GitLab MR 创建页面: %s -> %s（请在浏览器中确认提交）"
+    creating_mr: " 正在通过 glab 创建 MR...\n"
+    create_mr_error: "创建 MR 失败: %v（请确认已安装 glab 并执行 glab auth login）"
+    gitlab_success: "已通过 glab 创建 GitLab MR: %s -> %s"
     title_flag: "PR 标题"
     body_flag: "PR 描述"
 
@@ -496,8 +497,9 @@ en-US:
     creating_pr: " Creating PR...\n"
     create_pr_error: "Failed to create PR: %v"
     success: "Successfully created PR: %s -> %s"
-    open_mr_error: "Failed to open MR creation page: %v"
-    gitlab_success: "Opened GitLab MR creation page: %s -> %s (confirm submission in the browser)"
+    creating_mr: " Creating MR via glab...\n"
+    create_mr_error: "Failed to create MR: %v (ensure glab is installed and `glab auth login` was run)"
+    gitlab_success: "Created GitLab MR via glab: %s -> %s"
     title_flag: "PR title"
     body_flag: "PR description"
 

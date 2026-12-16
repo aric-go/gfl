@@ -104,7 +104,13 @@ gh --version
 gh auth login
 ```
 
-若使用 GitLab，请在配置中设置 `platform: gitlab`——此时 `sync` 不依赖 `gh`，而是在浏览器打开预填的 MR 创建页，手动确认即可。
+若使用 GitLab，请在配置中设置 `platform: gitlab`——此时 `sync` 不依赖 `gh`，而是改用 [glab](https://gitlab.com/gitlab-org/cli) 自动创建 MR。需先安装并完成认证：
+
+```bash
+glab auth login
+```
+
+若报 `glab` 相关错误，通常是未安装或未认证，`gfl sync` 会提示你执行 `glab auth login`。
 
 另外需保证 `devBaseBranch` 与 `productionBranch` 不是同一个值。
 

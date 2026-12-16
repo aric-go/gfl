@@ -17,8 +17,7 @@ func gitlabMrUrl(host, repo, base, head string) string {
 }
 
 // gitlabMrUrlWithDetails builds a GitLab "new merge request" URL with optional
-// prefilled title and description. Used by the sync command so that GitLab
-// users get the same default title/body experience as GitHub's gh pr create.
+// prefilled title and description, used by the pr command's GitLab MR link.
 func gitlabMrUrlWithDetails(host, repo, base, head, title, body string) string {
 	u := url.URL{
 		Scheme: "https",
@@ -38,17 +37,31 @@ func gitlabMrUrlWithDetails(host, repo, base, head, title, body string) string {
 	return u.String()
 }
 
-// CreateMr opens a GitLab "new merge request" page in the default browser with
-// prefilled source/target branches, title and description. It is the GitLab
-// counterpart of the GitHub `gh pr create` path used by the sync command.
-// The MR is not submitted automatically; the user confirms it in the browser.
-func CreateMr(base, head, title, body string) error {
-	parsed, err := getRemoteInfo()
-	if err != nil {
-		return err
+// GlabMrCreateArgs builds the argument list for `glab mr create`.
+//
+//   - head (production branch) is the MR source: the branch being merged from
+//   - base (dev branch) is the MR target: the branch being merged into
+//   - --push=false makes glab use the already-fetched remote source branch
+//     instead of pushing the current local branch
+//   - --yes skips the interactive confirmation so the MR is created directly,
+//     mirroring the GitHub `gh pr create` path used by the sync command
+//
+// Empty title/description flags are omitted so glab falls back to its defaults
+// rather than receiving an empty string.
+func GlabMrCreateArgs(base, head, title, body string) []string {
+	args := []string{
+		"mr", "create",
+		"--source-branch", head,
+		"--target-branch", base,
 	}
-	mrUrl := gitlabMrUrlWithDetails(parsed.Hostname, parsed.RepoName, base, head, title, body)
-	return browser.OpenURL(mrUrl)
+	if title != "" {
+		args = append(args, "--title", title)
+	}
+	if body != "" {
+		args = append(args, "--description", body)
+	}
+	args = append(args, "--push=false", "--yes")
+	return args
 }
 
 // CreatePr creates a Pull Request / Merge Request by opening the creation

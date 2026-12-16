@@ -1,18 +1,18 @@
 ---
 title: sync
-description: 通过 GitHub CLI 将生产分支同步到开发分支
+description: 通过 GitHub/GitLab CLI 将生产分支同步到开发分支
 ---
 
 # sync
 
 创建一条从生产分支到开发分支的 Pull Request / Merge Request，把生产环境的变更同步回开发分支。与 `gfl pr --sync` 的本地合并不同，`gfl sync` 走代码审查流程。
 
-行为由配置中的 `platform` 决定：
+行为由配置中的 `platform` 决定，两个平台都是**自动创建**合并请求：
 
 | `platform` | 行为 | 是否自动提交 |
 |---|---|---|
 | `github`（默认） | 通过 GitHub CLI 调用 `gh pr create` 创建 PR | 是 |
-| `gitlab` | 在浏览器打开预填标题/正文的 MR 创建页 | 否，需在浏览器确认 |
+| `gitlab` | 通过 GitLab CLI 调用 `glab mr create` 创建 MR | 是 |
 
 > 注意：`gfl sync`（本命令，走 PR/MR）与 `gfl pr --sync`（PR 命令的本地合并标志）是两个不同操作，不要混淆。
 
@@ -26,8 +26,8 @@ gfl sync [flags]
 
 | 参数 | 别名 | 说明 |
 |------|------|------|
-| `--title` | `-t` | PR 标题 |
-| `--body` | `-b` | PR 描述 |
+| `--title` | `-t` | PR / MR 标题 |
+| `--body` | `-b` | PR / MR 描述 |
 
 ## 执行流程
 
@@ -36,7 +36,7 @@ gfl sync [flags]
 3. 检查远程存在 `origin/<devBaseBranch>` 与 `origin/<productionBranch>`
 4. 根据 `platform` 创建合并请求：
    - `github`：调用 `gh pr create --base <devBaseBranch> --head <productionBranch> --title ... --body ...`，直接创建 PR
-   - `gitlab`：打开 `https://<host>/<repo>/-/merge_requests/new?merge_request[source_branch]=<productionBranch>&merge_request[target_branch]=<devBaseBranch>&merge_request[title]=...&merge_request[description]=...`，预填后在浏览器确认 MR
+   - `gitlab`：调用 `glab mr create --source-branch <productionBranch> --target-branch <devBaseBranch> --title ... --description ... --push=false --yes`，直接创建 MR。`--push=false` 表示使用已 fetch 的远程源分支（不推送本地分支），`--yes` 跳过交互确认
 
 默认标题与描述包含当前时间戳和 gfl 链接：
 
@@ -53,7 +53,7 @@ _Powered by [gfl](https://github.com/aric-go/gfl) 🚀_
 ## 前置条件
 
 - GitHub：已安装 [GitHub CLI](https://cli.github.com/) 并执行 `gh auth login` 完成认证
-- GitLab：配置 `platform: gitlab`，远程 `origin` 指向 GitLab(支持自托管域名)，浏览器可用
+- GitLab：已安装 [glab](https://gitlab.com/gitlab-org/cli) 并执行 `glab auth login` 完成认证；配置 `platform: gitlab`，远程 `origin` 指向 GitLab(支持自托管域名)
 - `devBaseBranch` 与 `productionBranch` 配置为不同值
 - 两个分支都已存在于远程
 
@@ -63,7 +63,7 @@ _Powered by [gfl](https://github.com/aric-go/gfl) 🚀_
 
 ```bash
 gfl sync
-# 创建 main -> dev 的 PR，使用默认标题和描述
+# 创建 main -> dev 的 PR/MR，使用默认标题和描述
 ```
 
 **自定义标题和描述**
@@ -75,9 +75,12 @@ gfl sync -t "Sync release changes" -b "Sync release branch changes to dev"
 **GitLab 环境**
 
 ```bash
-# .gfl.config.yml 中设置 platform: gitlab 后
+# 1. 安装并认证 glab
+glab auth login
+
+# 2. .gfl.config.yml 中设置 platform: gitlab 后
 gfl sync
-# 打开预填的 MR 创建页，在浏览器中确认提交
+# 通过 glab 自动创建 production -> dev 的 MR
 ```
 
 **完整热修复收尾**
@@ -88,12 +91,13 @@ gfl p
 gfl pr
 # 合并到生产后：
 gfl sync
-# 生成 main -> dev 的 PR，等待审查合并
+# 生成 main -> dev 的 PR/MR，等待审查合并
 ```
 
 ## 注意
 
-- GitHub 场景依赖 `gh` 且需认证；GitLab 场景无需 `gh`，但需浏览器手动确认 MR
+- GitHub 场景依赖 `gh` 且需认证；GitLab 场景依赖 `glab` 且需认证，两者都会自动创建合并请求
+- glab 若未安装或未认证会报错并提示执行 `glab auth login`；MR 仍需在 GitLab 上审查合并
 - 该命令只创建 PR / MR，不会本地合并代码；若需纯本地合并请改用 [`pr --sync`](/commands/pr)
 - 与 [`fetch`](/commands/fetch) 不同：`fetch` 只更新远程引用；`sync` 创建跨分支合并请求
 
