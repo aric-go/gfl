@@ -1,8 +1,12 @@
 # gfl sync
 
-将生产分支的代码通过创建 Pull Request 的方式同步回开发分支。
+将生产分支的代码通过创建 Pull Request / Merge Request 的方式同步回开发分支。
 
-> 注意：`gfl sync`（本命令，走 PR）与 `gfl pr --sync`（PR 命令的本地合并标志）是两个不同操作。
+> 注意：`gfl sync`（本命令，走 PR/MR）与 `gfl pr --sync`（PR 命令的本地合并标志）是两个不同操作。
+
+行为由配置中的 `platform` 决定：
+- `github`（默认）：通过 `gh pr create` 直接创建 PR
+- `gitlab`：在浏览器打开预填标题/正文的 MR 创建页，需手动确认提交
 
 ## 用法
 
@@ -24,9 +28,9 @@ gfl sync [flags]
 
 ## 前置条件
 
-- 已安装 [GitHub CLI](https://cli.github.com/)
+- GitHub：已安装 [GitHub CLI](https://cli.github.com/) 并通过 `gh auth login` 完成认证
+- GitLab：配置 `platform: gitlab`，`origin` 指向 GitLab(含自托管)，浏览器可用
 - 配置文件中 `devBaseBranch` 和 `productionBranch` 不能相同
-- 已通过 `gh auth login` 完成 GitHub 认证
 - 两个分支都已存在于远程
 
 ## 示例
@@ -45,6 +49,13 @@ gfl sync --title "Sync hotfix to dev"
 ### 自定义标题和描述
 ```bash
 gfl sync --title "Sync release changes" --body "Sync release branch changes to dev"
+```
+
+### GitLab 环境
+```bash
+# .gfl.config.yml 中设置 platform: gitlab 后
+gfl sync
+# 打开预填的 MR 创建页，在浏览器中确认提交
 ```
 
 ## 默认值

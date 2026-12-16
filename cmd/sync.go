@@ -78,6 +78,17 @@ var syncCmd = &cobra.Command{
 			prBody = fmt.Sprintf("✨ Automated sync from `%s` to `%s`.\n\n_Powered by [gfl](https://github.com/aric-go/gfl) 🚀_", config.ProductionBranch, config.DevBaseBranch)
 		}
 
+		// Branch by platform: GitHub creates the PR directly via gh CLI,
+		// GitLab opens a prefilled MR creation page in the browser.
+		if utils.GetPlatform() == "gitlab" {
+			if err := utils.CreateMr(config.DevBaseBranch, config.ProductionBranch, prTitle, prBody); err != nil {
+				utils.Errorf(str.GetPath("sync.open_mr_error"), err)
+				return
+			}
+			utils.Successf(str.GetPath("sync.gitlab_success"), config.ProductionBranch, config.DevBaseBranch)
+			return
+		}
+
 		// Create PR using gh CLI with remote branches
 		// GitHub PR automatically uses remote branches for both base and head
 		prArgs := []string{

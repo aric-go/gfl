@@ -97,12 +97,14 @@ platform: gitlab
 
 ## sync 命令报 gh 相关错误
 
-`gfl sync` 依赖 GitHub CLI：
+`platform: github`（默认）时，`gfl sync` 依赖 GitHub CLI：
 
 ```bash
 gh --version
 gh auth login
 ```
+
+若使用 GitLab，请在配置中设置 `platform: gitlab`——此时 `sync` 不依赖 `gh`，而是在浏览器打开预填的 MR 创建页，手动确认即可。
 
 另外需保证 `devBaseBranch` 与 `productionBranch` 不是同一个值。
 

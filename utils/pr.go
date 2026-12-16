@@ -13,6 +13,13 @@ import (
 // gitlabMrUrl builds the GitLab "new merge request" URL using net/url to
 // properly encode params (brackets become %5B/%5D, branch "/" becomes %2F).
 func gitlabMrUrl(host, repo, base, head string) string {
+	return gitlabMrUrlWithDetails(host, repo, base, head, "", "")
+}
+
+// gitlabMrUrlWithDetails builds a GitLab "new merge request" URL with optional
+// prefilled title and description. Used by the sync command so that GitLab
+// users get the same default title/body experience as GitHub's gh pr create.
+func gitlabMrUrlWithDetails(host, repo, base, head, title, body string) string {
 	u := url.URL{
 		Scheme: "https",
 		Host:   host,
@@ -21,8 +28,27 @@ func gitlabMrUrl(host, repo, base, head string) string {
 	q := url.Values{}
 	q.Set("merge_request[source_branch]", head)
 	q.Set("merge_request[target_branch]", base)
+	if title != "" {
+		q.Set("merge_request[title]", title)
+	}
+	if body != "" {
+		q.Set("merge_request[description]", body)
+	}
 	u.RawQuery = q.Encode()
 	return u.String()
+}
+
+// CreateMr opens a GitLab "new merge request" page in the default browser with
+// prefilled source/target branches, title and description. It is the GitLab
+// counterpart of the GitHub `gh pr create` path used by the sync command.
+// The MR is not submitted automatically; the user confirms it in the browser.
+func CreateMr(base, head, title, body string) error {
+	parsed, err := getRemoteInfo()
+	if err != nil {
+		return err
+	}
+	mrUrl := gitlabMrUrlWithDetails(parsed.Hostname, parsed.RepoName, base, head, title, body)
+	return browser.OpenURL(mrUrl)
 }
 
 // CreatePr creates a Pull Request / Merge Request by opening the creation
