@@ -1,24 +1,56 @@
 [
   { "type": "file", "name": "index", "label": "总览" },
-  { "type": "file", "name": "init", "label": "init 初始化" },
-  { "type": "file", "name": "setup", "label": "setup 基础分支设置" },
-  { "type": "file", "name": "config", "label": "config 配置" },
-  { "type": "file", "name": "start", "label": "start 功能分支" },
-  { "type": "file", "name": "bugfix", "label": "bugfix 修复分支" },
-  { "type": "file", "name": "hotfix", "label": "hotfix 热修复" },
-  { "type": "file", "name": "checkout", "label": "checkout 切换分支" },
-  { "type": "file", "name": "publish", "label": "publish 发布分支" },
-  { "type": "file", "name": "pr", "label": "pr 创建 PR" },
-  { "type": "file", "name": "sync", "label": "sync 同步分支" },
-  { "type": "file", "name": "rebase", "label": "rebase 变基" },
-  { "type": "file", "name": "squash", "label": "squash 压缩提交" },
-  { "type": "file", "name": "rename", "label": "rename 重命名" },
-  { "type": "file", "name": "copy", "label": "copy 复制分支" },
-  { "type": "file", "name": "fetch", "label": "fetch 更新引用" },
-  { "type": "file", "name": "release", "label": "release 发布版本" },
-  { "type": "file", "name": "tag", "label": "tag 版本标签" },
-  { "type": "file", "name": "bump", "label": "bump 递增版本" },
-  { "type": "file", "name": "sweep", "label": "sweep 清理分支" },
-  { "type": "file", "name": "info", "label": "info 仓库信息" },
-  { "type": "file", "name": "restore", "label": "restore 恢复文件" }
+  {
+    "type": "custom-link",
+    "label": "配置与信息",
+    "collapsible": true,
+    "collapsed": false,
+    "items": [
+      { "type": "custom-link", "label": "init · 初始化", "link": "/commands/init" },
+      { "type": "custom-link", "label": "setup · 基础分支设置", "link": "/commands/setup" },
+      { "type": "custom-link", "label": "config · 配置", "link": "/commands/config" },
+      { "type": "custom-link", "label": "info · 仓库信息", "link": "/commands/info" },
+      { "type": "custom-link", "label": "restore · 恢复文件", "link": "/commands/restore" }
+    ]
+  },
+  {
+    "type": "custom-link",
+    "label": "分支管理",
+    "collapsible": true,
+    "collapsed": false,
+    "items": [
+      { "type": "custom-link", "label": "start · 功能分支", "link": "/commands/start" },
+      { "type": "custom-link", "label": "bugfix · 修复分支", "link": "/commands/bugfix" },
+      { "type": "custom-link", "label": "hotfix · 热修复", "link": "/commands/hotfix" },
+      { "type": "custom-link", "label": "checkout · 切换分支", "link": "/commands/checkout" },
+      { "type": "custom-link", "label": "copy · 复制分支", "link": "/commands/copy" },
+      { "type": "custom-link", "label": "rename · 重命名", "link": "/commands/rename" },
+      { "type": "custom-link", "label": "fetch · 更新引用", "link": "/commands/fetch" }
+    ]
+  },
+  {
+    "type": "custom-link",
+    "label": "提交与审查",
+    "collapsible": true,
+    "collapsed": false,
+    "items": [
+      { "type": "custom-link", "label": "publish · 发布分支", "link": "/commands/publish" },
+      { "type": "custom-link", "label": "pr · 创建 PR", "link": "/commands/pr" },
+      { "type": "custom-link", "label": "sync · 同步分支", "link": "/commands/sync" },
+      { "type": "custom-link", "label": "rebase · 变基", "link": "/commands/rebase" },
+      { "type": "custom-link", "label": "squash · 压缩提交", "link": "/commands/squash" },
+      { "type": "custom-link", "label": "sweep · 清理分支", "link": "/commands/sweep" }
+    ]
+  },
+  {
+    "type": "custom-link",
+    "label": "版本发布",
+    "collapsible": true,
+    "collapsed": false,
+    "items": [
+      { "type": "custom-link", "label": "release · 发布版本", "link": "/commands/release" },
+      { "type": "custom-link", "label": "tag · 版本标签", "link": "/commands/tag" },
+      { "type": "custom-link", "label": "bump · 递增版本", "link": "/commands/bump" }
+    ]
+  }
 ]

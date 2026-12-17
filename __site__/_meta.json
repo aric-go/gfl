@@ -6,6 +6,5 @@
   { "type": "file", "name": "workflows", "label": "工作流" },
   { "type": "file", "name": "pr", "label": "PR 与目标分支" },
   { "type": "file", "name": "internationalization", "label": "国际化" },
-  { "type": "file", "name": "platform-cli-optimization", "label": "平台 CLI 优化" },
   { "type": "file", "name": "faq", "label": "常见问题" }
 ]

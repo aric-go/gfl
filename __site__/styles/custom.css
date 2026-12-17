@@ -1,0 +1,129 @@
+/*
+ * gfl 文档站自定义样式
+ * 目标：让左侧"命令"子菜单分组清晰、点击区域明确，整体更贴近品牌蓝色调。
+ * 所有颜色均基于 Rspress CSS 变量 / color-mix，自动适配浅色与深色模式。
+ */
+
+/* ---------- 品牌色：与 logo 的蓝色渐变对齐 ---------- */
+:root {
+  --rp-c-brand: #2563eb;
+  --rp-c-brand-light: #3b82f6;
+  --rp-c-brand-lighter: #93c5fd;
+  --rp-c-brand-dark: #1d4ed8;
+  --rp-c-brand-darker: #1e40af;
+  --rp-c-brand-tint: #2563eb14;
+  --rp-radius: 0.75rem;
+}
+
+/* ---------- 左侧侧边栏整体 ---------- */
+.rp-sidebar {
+  padding-right: 6px;
+}
+
+/* 分组标题（配置与信息 / 分支管理 / 提交与审查 / 版本发布）
+   这些是可折叠 custom-link 组，用 BEM 类 rp-sidebar-group 渲染。 */
+.rp-sidebar-item.rp-sidebar-group {
+  margin-top: 14px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--rp-c-text-2);
+  text-transform: none;
+}
+
+/* 第一组不必额外留白 */
+.rp-sidebar-item.rp-sidebar-group:first-child {
+  margin-top: 0;
+}
+
+/* 分组标题 hover 时给一个很淡的底色，强化"可点击折叠"的反馈 */
+.rp-sidebar-item.rp-sidebar-group:hover {
+  color: var(--rp-c-text-1);
+  background-color: color-mix(in srgb, var(--rp-c-brand) 6%, transparent);
+}
+
+/* 分组标题左侧加一个品牌色小竖条作为视觉锚点 */
+.rp-sidebar-item.rp-sidebar-group .rp-sidebar-item__left {
+  gap: 8px;
+}
+
+.rp-sidebar-item.rp-sidebar-group .rp-sidebar-item__left::before {
+  content: "";
+  width: 3px;
+  height: 14px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--rp-c-brand-light), var(--rp-c-brand-dark));
+  flex: 0 0 auto;
+}
+
+/* 分组内的子项：稍微紧凑一点，并弱化层级连线 */
+.rp-sidebar-item--group-item.rp-sidebar-item {
+  font-size: 13.5px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+/* 命令子项里的命令名（如 init / setup）用等宽字体突出，便于扫读 */
+.rp-sidebar-item--group-item .rp-sidebar-item__left > .rp-doc {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 激活项：更明确的圆角高亮 ---------- */
+.rp-sidebar-item--active,
+.rp-sidebar-item--active:hover {
+  font-weight: 600;
+}
+
+.rp-sidebar-item--group-item.rp-sidebar-item--active .rp-sidebar-item__left::before {
+  width: 2px;
+  top: 4px;
+  bottom: 4px;
+  left: -8px;
+}
+
+/* ---------- 顶部导航 ---------- */
+.rp-nav {
+  border-bottom: 1px solid var(--rp-c-divider-light);
+}
+
+/* ---------- 正文里链接的轻微下划线反馈 ---------- */
+.rp-doc a,
+.rp-markdown a {
+  text-decoration-color: color-mix(in srgb, var(--rp-c-brand) 45%, transparent);
+  text-underline-offset: 3px;
+}
+
+.rp-doc a:hover,
+.rp-markdown a:hover {
+  text-decoration-color: var(--rp-c-brand);
+}
+
+/* ---------- 代码块：柔和阴影 + 更清晰的边界 ---------- */
+.rp-codeblock {
+  border-radius: 10px;
+  box-shadow: 0 1px 2px #0000000a, 0 1px 0 #0000000a;
+}
+
+/* ---------- 表格：命令速查更易读 ---------- */
+.rp-doc table,
+.rp-markdown table {
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--rp-c-divider-light);
+}
+
+.rp-doc table th,
+.rp-markdown table th {
+  background-color: var(--rp-c-bg-soft);
+}
+
+.rp-doc table tr:nth-child(even) td,
+.rp-markdown table tr:nth-child(even) td {
+  background-color: color-mix(in srgb, var(--rp-c-bg-soft) 55%, transparent);
+}
