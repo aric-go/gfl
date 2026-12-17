@@ -9,8 +9,9 @@ import (
 
 // fetchCmd represents the fetch command
 var fetchCmd = &cobra.Command{
-	Use:   "fetch",
-	Short: "Fetch remote repository and update all remote references", // Will be updated after strings load
+	Use:     "fetch",
+	Aliases: []string{"f"},
+	Short:   "Fetch remote repository and update all remote references", // Will be updated after strings load
 	Run: func(cmd *cobra.Command, args []string) {
 		if err := utils.RunCommandWithSpin("git fetch origin", strings.GetPath("fetch.fetching")); err == nil {
 			utils.Success(strings.GetPath("fetch.fetch_success"))

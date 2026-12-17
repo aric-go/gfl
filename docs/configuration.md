@@ -136,7 +136,7 @@ gfl init --force
 gfl init --nickname myname
 ```
 
-也可用 `gfl setup` 写入 `devBaseBranch` / `productionBranch`，同时将 `devBaseBranch` 设为仓库默认分支。分支名优先级：命令行参数 > 现有配置 > 默认值（`beta` / `main`），不要求配置文件预先存在。
+也可用 `gfl setup` **读取** `devBaseBranch` / `productionBranch`，同时将 `devBaseBranch` 设为仓库默认分支。分支名优先级：命令行参数 > 现有配置 > 默认值（`beta` / `main`），不要求配置文件预先存在。`setup` 只读取配置，不创建或修改任何配置文件。
 
 ```bash
 gfl setup                                    # 仅预览操作计划

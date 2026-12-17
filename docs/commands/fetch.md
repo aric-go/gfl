@@ -10,8 +10,9 @@
 
 ```go
 var fetchCmd = &cobra.Command{
-    Use:   "fetch",
-    Short: "Fetch remote repository and update all remote references",
+    Use:     "fetch",
+    Aliases: []string{"f"},
+    Short:   "Fetch remote repository and update all remote references",
     Run: func(cmd *cobra.Command, args []string) {
         // 实现逻辑
     },
@@ -289,6 +290,10 @@ for remote in $(git remote); do
     git remote update "$remote" --prune
 done
 ```
+
+## 别名
+
+`f`：`gfl f` 等价于 `gfl fetch`。
 
 ## 常用参数含义
 

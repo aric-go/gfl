@@ -50,7 +50,6 @@ var setupCmd = &cobra.Command{
 
 		info := utils.ReadConfigWithSources()
 		dev, prod := resolveSetupBranches(info)
-		configPath := utils.GetSetupConfigPath()
 
 		confirm, _ := cmd.Flags().GetBool("confirm")
 		if !confirm {
@@ -61,17 +60,8 @@ var setupCmd = &cobra.Command{
 		}
 
 		utils.Info(str.GetPath("setup.executing"))
-		if err := utils.UpdateYamlKeys(configPath, []utils.YamlKV{
-			{Key: "devBaseBranch", Value: dev},
-			{Key: "productionBranch", Value: prod},
-		}); err != nil {
-			utils.Errorf(str.GetPath("setup.config_update_error"), err)
-			return
-		}
-		utils.Successf(str.GetPath("setup.config_updated"), configPath, dev, prod)
-
 		utils.Infof(str.GetPath("setup.setting_default"), dev)
-		if err := utils.SetDefaultBranch(dev); err != nil {
+		if err := utils.SetDefaultBranch(dev, prod); err != nil {
 			utils.Errorf(str.GetPath("setup.set_default_error"), err)
 			return
 		}

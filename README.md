@@ -100,7 +100,7 @@ Available Commands:
   completion  Generate the autocompletion script for the specified shell
   config      View current configuration(alias: c)
   copy        Copy current branch to new branch(alias: cp)
-  fetch       Fetch remote repository and update all remote references
+  fetch       Fetch remote repository and update all remote references(alias: f)
   help        Help about any command
   hotfix      Start a hotfix branch(alias: hf, hot)
   info        Display repository info(alias: i)
@@ -111,7 +111,7 @@ Available Commands:
   release     Create GitHub release(alias: rl)
   rename      Rename a branch (supports local and remote)(alias: mv)
   restore     Restore files to unmodified state(alias: r)
-  setup       Initialize base branches and set dev as default (preview by default; -y to run)(alias: su)
+  setup       Read base branches and set dev as default (preview by default; -y to run)(alias: su)
   squash      Squash commits into one and force push (alias: sq)
   start       Start a new feature (alias: s)
   sweep       Clean branches containing specific keywords (alias: clean, rm)
