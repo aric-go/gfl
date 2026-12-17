@@ -98,7 +98,9 @@ zh-CN:
     step4: "4.正在推送 Release Tag...\n"
     step5: "5.正在创建 Release...\n"
     release_success: "Release %s 创建成功！"
-    gh_not_installed: "gh cli 未安装，请手动创建 Release..."
+    gitlab_release_success: "已通过 glab 创建 GitLab Release %s！"
+    cli_not_installed: "%s cli 未安装，请手动创建 Release..."
+    release_error: "创建 Release 失败: %v"
     type_flag: "版本类型: major, minor, patch"
 
   # Bump command
@@ -433,7 +435,9 @@ en-US:
     step4: "4.Pushing Release Tag...\n"
     step5: "5.Creating Release...\n"
     release_success: "Release %s created successfully!"
-    gh_not_installed: "gh cli not installed, please create Release manually..."
+    gitlab_release_success: "Created GitLab Release %s via glab!"
+    cli_not_installed: "%s cli not installed, please create Release manually..."
+    release_error: "Failed to create Release: %v"
     type_flag: "Version type: major, minor, patch"
 
   # Bump command

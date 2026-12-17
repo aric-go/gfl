@@ -53,17 +53,32 @@ var tagCmd = &cobra.Command{
 		}
 		utils.Successf(strings.GetPath("tag.release_success"), newVersion)
 
-		// 5. create release use gh cli
-		// ❯ gh release create v1.1.2 --generate-notes
-		command5 := fmt.Sprintf("gh release create %s --generate-notes", newVersion)
-		if utils.IsCommandAvailable("gh") {
-			if err := utils.RunCommandWithSpin(command5, strings.GetPath("tag.step5")); err != nil {
-				return
-			}
-			utils.Successf(strings.GetPath("tag.release_success"), newVersion)
-		} else {
-			utils.Warning(strings.GetPath("tag.gh_not_installed"))
+		// 5. create release via the platform's official CLI.
+		// GitHub: gh release create <version> --generate-notes
+		// GitLab: glab release create <version> --name <version> --notes <generated notes>
+		// (glab has no --generate-notes, so we build notes from git log between tags)
+		platform := utils.GetPlatform()
+		tool := "gh"
+		releaseArgs := []string{"release", "create", newVersion, "--generate-notes"}
+		successKey := "tag.release_success"
+		if platform == "gitlab" {
+			tool = "glab"
+			commits := utils.CollectCommitsBetween(version, newVersion)
+			notes := utils.BuildReleaseNotes(newVersion, commits)
+			releaseArgs = []string{"release", "create", newVersion, "--name", newVersion, "--notes", notes}
+			successKey = "tag.gitlab_release_success"
 		}
+
+		if !utils.IsCommandAvailable(tool) {
+			utils.Warningf(strings.GetPath("tag.cli_not_installed"), tool)
+			return
+		}
+
+		if err := utils.RunCommandWithArgs(tool, releaseArgs, strings.GetPath("tag.step5")); err != nil {
+			utils.Errorf(strings.GetPath("tag.release_error"), err)
+			return
+		}
+		utils.Successf(strings.GetPath(successKey), newVersion)
 	},
 }
 

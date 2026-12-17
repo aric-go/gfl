@@ -2,7 +2,7 @@
 
 ## 概述
 
-`gfl tag` 命令用于基于最新标签生成新的版本标签，支持主版本、次版本和补丁版本的增量创建，并自动创建 GitHub Release。支持别名 `t`。
+`gfl tag` 命令用于基于最新标签生成新的版本标签，支持主版本、次版本和补丁版本的增量创建，并通过当前平台的官方 CLI 自动创建 Release：GitHub 用 `gh`，GitLab 用 `glab`。支持别名 `t`。
 
 ## 实现原理
 
@@ -71,13 +71,18 @@ git push origin v1.1.2
 - **目的**: 将新标签推送到远程仓库
 - **加载动画**: "正在推送标签..."
 
-#### 命令 5: 创建 GitHub Release（可选）
+#### 命令 5: 创建 Release（可选，按平台分支）
 ```bash
+# github（默认）
 gh release create v1.1.2 --generate-notes
+
+# gitlab（配置 platform: gitlab）
+glab release create v1.1.2 --name v1.1.2 --notes "<由 git log 生成的提交列表>"
 ```
-- **条件**: 系统中安装了 GitHub CLI (`gh`)
-- **功能**: 自动创建 GitHub Release 并生成变更日志
-- **加载动画**: "正在创建 GitHub Release..."
+- **条件**: 系统中安装了对应平台的 CLI（`gh` 或 `glab`）
+- **功能**: 自动创建 Release。gh 用 `--generate-notes` 自动生成变更日志；glab 无该选项，notes 由 `git log <上一个tag>..<新tag>` 的提交列表拼成
+- **加载动画**: "正在创建 Release..."
+- **回退**: 找不到上一个 tag 时取最近 30 条提交；仍失败则用 `Release <version>`
 
 ## 常用参数含义
 
@@ -149,7 +154,7 @@ gfl tag
 - 必须在 Git 仓库中执行
 - 需要先创建对应的发布分支
 - 需要网络连接推送标签
-- 安装 GitHub CLI 以自动创建 Release
+- 自动创建 Release 需安装对应平台的 CLI：GitHub 用 `gh`（`gh auth login`），GitLab 用 `glab`（`glab auth login`）
 
 ### 2. 分支要求
 - 发布分支必须存在：`releases/release-{version}`
@@ -166,10 +171,11 @@ gfl tag
 - 标签应该指向特定的提交，而不是分支
 - 确保标签的唯一性
 
-### 5. GitHub Release
-- 需要 GitHub CLI 已认证
-- 自动生成变更日志基于 PR 和提交信息
-- 可以在 GitHub 网页上进一步编辑 Release 信息
+### 5. Release 创建
+- 需要对应平台 CLI 已认证（GitHub: `gh auth login`；GitLab: `glab auth login`）
+- GitHub 的变更日志由 `gh --generate-notes` 基于 PR 和提交生成
+- GitLab 的 notes 由提交列表拼成，与 GitHub 不完全一致，可在 GitLab 网页上进一步编辑
+- 未安装 CLI 时会提示手动创建，不影响标签创建与推送
 
 ## 工作流程集成
 
@@ -268,16 +274,15 @@ gfl t --type minor
    gfl tag
    ```
 
-3. **"GitHub CLI 未安装"**
+3. **"Release CLI 未安装"**
    ```bash
-   # macOS
-   brew install gh
+   # GitHub（macOS）
+   brew install gh && gh auth login
 
-   # Ubuntu
-   sudo apt install gh
+   # GitLab（macOS）
+   brew install glab && glab auth login
 
-   # 认证
-   gh auth login
+   # 未安装 CLI 时 tag 仍会创建并推送，只是跳过自动创建 Release
    ```
 
 4. **"权限不足"**
@@ -345,13 +350,13 @@ git tag -l | sort -V
 ## 相关命令
 
 - `git tag`: 原生标签命令
-- `gh release`: GitHub CLI Release 命令
+- `gh release` / `glab release`: 各平台 CLI 的 Release 命令
 - `gfl release`: 创建发布分支
 - `gfl fetch`: 同步远程仓库
 - `git checkout`: 切换分支
 
 ## 配置依赖
 
-- 无特定配置依赖
-- 依赖 Git 仓库的标签历史
-- GitHub CLI 配置影响 Release 创建功能
+- `platform`: 托管平台（`github` / `gitlab`，默认 `github`），决定用 gh 还是 glab 创建 Release
+- 依赖 Git 仓库的标签历史（用于生成 GitLab Release notes）
+- 对应平台 CLI 的安装与认证影响 Release 创建功能

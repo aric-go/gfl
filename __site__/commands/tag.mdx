@@ -5,7 +5,7 @@ description: 在发布分支上创建版本标签与 Release
 
 # tag
 
-计算新版本号，切换到对应的发布分支，创建附注标签并推送；若安装了 `gh`，还会自动创建 GitHub Release。
+计算新版本号，切换到对应的发布分支，创建附注标签并推送；最后用当前平台的官方 CLI 自动创建 Release：GitHub 用 `gh`，GitLab 用 `glab`。
 
 别名：`t`
 
@@ -29,9 +29,17 @@ gfl t [flags]
 3. `git fetch --tags`
 4. `git tag -a <version> -m 'Release-<version>'`
 5. `git push origin <version>`
-6. 若 `gh` 可用：`gh release create <version> --generate-notes`
+6. 按 `platform` 创建 Release：
+   - `github`：`gh release create <version> --generate-notes`
+   - `gitlab`：`glab release create <version> --name <version> --notes <notes>`，`notes` 由 `git log <上一个tag>..<version>` 的提交列表生成（glab 无 `--generate-notes`）
 
-未安装 `gh` 时会提示手动创建 Release，不影响标签创建与推送。
+未安装对应 CLI 时会提示手动创建 Release，不影响标签创建与推送。
+
+## 前置条件
+
+- 必须在 Git 仓库中执行，且发布分支 `releases/release-<version>` 已存在（通常由 [`release`](/commands/release) 创建）
+- GitHub：已安装 [gh](https://cli.github.com/) 并 `gh auth login`
+- GitLab：已安装 [glab](https://gitlab.com/gitlab-org/cli) 并 `glab auth login`，配置 `platform: gitlab`，`origin` 指向 GitLab（支持自托管域名）
 
 ## 使用示例
 
@@ -39,13 +47,24 @@ gfl t [flags]
 
 ```bash
 gfl tag
-# 切换到 releases/release-v1.2.4，打标签并推送
+# 切换到 releases/release-v1.2.4，打标签、推送并创建 Release
 ```
 
 **创建次版本标签**
 
 ```bash
 gfl t --type minor
+```
+
+**GitLab 环境**
+
+```bash
+# 1. 安装并认证 glab
+glab auth login
+
+# 2. .gfl.config.yml 中设置 platform: gitlab 后
+gfl tag
+# 打标签后通过 glab 创建 GitLab Release，notes 自动由提交列表生成
 ```
 
 **完整发布流程**
@@ -57,10 +76,13 @@ gfl tag --type minor       # 再打标签并生成 Release
 
 ## 注意
 
-- `tag` 假设对应的 `releases/release-<version>` 分支已存在（通常由 [`release`](/commands/release) 创建）
+- `tag` 假设对应的 `releases/release-<version>` 分支已存在
 - 版本号计算基于最新标签，与 `release` 使用相同规则
+- GitLab 的 `notes` 由提交列表拼成，与 GitHub 的 `--generate-notes`（基于 PR/提交）不完全一致，可在 GitLab 网页上进一步编辑
+- 若找不到上一个 tag，notes 会回退为取最近 30 条提交；仍失败则使用最简说明 `Release <version>`
 
 ## 相关
 
 - [release](/commands/release)
 - [bump](/commands/bump)
+- [sync](/commands/sync)
