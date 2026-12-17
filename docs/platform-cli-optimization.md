@@ -18,12 +18,12 @@
 
 ## 二、现状盘点（代码位置）
 
-| # | 交互点 | 代码位置 | 机制 | GitLab 表现 |
+| # | 交互点 | 代码位置 | 机制 | 双平台表现 |
 |---|---|---|---|---|
-| 1 | PR/MR 创建 | `cmd/sync.go:83-107` | `gh pr create`（github）/ `glab mr create`（gitlab） | ✅ 自动创建 MR |
-| 2 | Release 创建 | `cmd/tag.go:56-66` | `gh release create <tag> --generate-notes`，仅判断 gh 是否安装 | ❌ 只会 warning「手动创建」；若装了 gh 也会在 GitLab 仓库上失败 |
-| 3 | 打开创建页 | `cmd/pr.go:63` → `utils/pr.go:87 CreatePr` | 手写 URL（`compare/...` / `.../merge_requests/new`）+ `browser.OpenURL` | ⚠️ 可用（自托管域名也能解析） |
-| 4 | 打开列表页 | `cmd/pr.go:37` → `utils/pr.go:144 GetPrListUrl` | 手写 URL + `browser.OpenURL` | ⚠️ 可用 |
+| 1 | PR/MR 创建 | `cmd/sync.go` | `gh pr create`（github）/ `glab mr create`（gitlab） | ✅ 均自动创建 |
+| 2 | Release 创建 | `cmd/tag.go` | github 走 `gh release create <tag> --generate-notes`；gitlab 走 `glab release create <tag> --notes <说明>` | ✅ 均已自动创建 |
+| 3 | 打开创建页 | `cmd/pr.go` → `utils/pr.go CreatePr` | 手写 URL（`compare/...` / `.../merge_requests/new`）+ `browser.OpenURL` | ⚠️ 可用（自托管域名也能解析） |
+| 4 | 打开列表页 | `cmd/pr.go` → `utils/pr.go GetPrListUrl` | 手写 URL + `browser.OpenURL` | ⚠️ 可用 |
 
 相关工具函数：`utils/pr.go` 中的 `GetPlatform()`、`gitlabMrUrl()` / `gitlabMrUrlWithDetails()`（仅供 `CreatePr` 使用）、`GlabMrCreateArgs()`（供 `sync` 使用）。
 

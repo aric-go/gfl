@@ -73,6 +73,7 @@ export default defineConfig({
       { text: '工作流', link: '/workflows' },
       { text: '配置', link: '/configuration' },
       { text: 'PR 与目标分支', link: '/pr' },
+      { text: '平台 CLI 优化', link: '/platform-cli-optimization' },
     ],
     socialLinks: [
       {
