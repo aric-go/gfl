@@ -115,6 +115,13 @@ type YamlConfig struct {
 
 	// PlatformSet indicates whether platform was explicitly set
 	PlatformSet bool `yaml:"-"`
+
+	// AutoPublish automatically pushes the newly created branch to remote
+	// after branch-creation commands (start/bugfix/hotfix) succeed (default: false)
+	AutoPublish bool `yaml:"autoPublish,omitempty"`
+
+	// AutoPublishSet indicates whether autoPublish was explicitly set
+	AutoPublishSet bool `yaml:"-"`
 }
 
 // ConfigSource represents a single configuration source with metadata.
@@ -308,6 +315,9 @@ func loadConfigFile(filename string) YamlConfig {
 	if v.IsSet("platform") {
 		config.PlatformSet = true
 	}
+	if v.IsSet("autoPublish") {
+		config.AutoPublishSet = true
+	}
 
 	return config
 }
@@ -356,6 +366,10 @@ func mergeConfig(base *YamlConfig, override YamlConfig) {
 	if override.PlatformSet {
 		base.Platform = override.Platform
 		base.PlatformSet = true
+	}
+	if override.AutoPublishSet {
+		base.AutoPublish = override.AutoPublish
+		base.AutoPublishSet = true
 	}
 }
 

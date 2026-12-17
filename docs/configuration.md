@@ -59,6 +59,17 @@ hotfixPrefix: hot
 | `featurePrefix` | string | feature | 功能分支前缀 |
 | `fixPrefix` | string | fix | 修复分支前缀 |
 | `hotfixPrefix` | string | hotfix | 热修复分支前缀 |
+| `autoPublish` | boolean | false | 创建分支后是否自动发布到远程 |
+
+### 自动发布配置
+
+`autoPublish` 默认为 `false`，创建分支后需手动执行 `gfl publish`。设为 `true` 后，`start` / `bugfix` / `hotfix` 在分支创建成功后自动执行 `git push -u origin HEAD`，效果等同于紧跟一次 `gfl publish`。
+
+```yaml
+autoPublish: true
+```
+
+推送失败（如权限或网络问题）不会回滚已创建的分支，可稍后手动 `gfl publish` 重试。
 
 ## 环境变量
 

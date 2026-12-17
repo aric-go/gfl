@@ -23,6 +23,7 @@ fixPrefix: fix
 hotfixPrefix: hotfix
 branchCaseFormat: original
 platform: github
+autoPublish: false
 ```
 
 ### 本地配置 `.gfl.config.local.yml`
@@ -58,10 +59,23 @@ gfl setup --dev develop --production master -y
 | `hotfixPrefix` | `string` | `hotfix` | 热修复分支前缀 |
 | `branchCaseFormat` | `string` | `original` | 分支描述部分的命名风格 |
 | `platform` | `string` | `github` | PR 平台：`github` 或 `gitlab` |
+| `autoPublish` | `boolean` | `false` | 创建分支后是否自动发布到远程 |
 
 `branchCaseFormat` 支持：`original`（原样）、`lower`、`upper`、`snake`、`camel`、`pascal`、`kebab`。前缀与昵称始终保留原样，只转换描述部分。
 
 `platform` 为 `gitlab` 时，`gfl pr` 生成 GitLab Merge Request 创建链接，并支持自托管域名。
+
+### autoPublish：创建后自动发布
+
+默认 `false`，即创建分支后需手动执行 `gfl publish`（或 `gfl p`）推送到远程。
+
+设为 `true` 后，[`start`](/commands/start)、[`bugfix`](/commands/bugfix)、[`hotfix`](/commands/hotfix) 在分支创建成功后会立即执行等价于 `gfl publish` 的推送（`git push -u origin HEAD`），并在输出中提示 `🚀 autoPublish 已开启，自动发布到远程`：
+
+```yaml
+autoPublish: true
+```
+
+若推送失败（如无远程权限、网络异常），分支仍已创建，可稍后手动 `gfl publish` 重试。`gfl publish` 本身行为不变。
 
 ## 优先级
 

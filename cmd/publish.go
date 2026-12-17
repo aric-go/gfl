@@ -11,12 +11,17 @@ var publishCmd = &cobra.Command{
 	Aliases: []string{"p"},
 	Short:   "Publish current branch (alias: p)", // Will be updated after strings load
 	Run: func(cmd *cobra.Command, args []string) {
-		// 执行命令: git push -u origin HEAD
-		if err := utils.RunCommandWithSpin("git push -u origin HEAD", strings.GetPath("publish.pushing")); err != nil {
-			return
-		}
-		utils.Success(strings.GetPath("publish.success"))
+		publishCurrentBranch()
 	},
+}
+
+// publishCurrentBranch pushes the current branch to remote and sets upstream.
+// Shared by the publish command and auto-publish after branch creation.
+func publishCurrentBranch() {
+	if err := utils.RunCommandWithSpin("git push -u origin HEAD", strings.GetPath("publish.pushing")); err != nil {
+		return
+	}
+	utils.Success(strings.GetPath("publish.success"))
 }
 
 func init() {

@@ -34,6 +34,12 @@ var hotfixCmd = &cobra.Command{
 			return
 		}
 		utils.Successf(strings.GetPath("hotfix.success"), branchName)
+
+		// autoPublish: 创建成功后自动推送到远程
+		if config.AutoPublish {
+			utils.Info(strings.GetPath("publish.auto_publish"))
+			publishCurrentBranch()
+		}
 	},
 }
 

@@ -20,6 +20,11 @@ var checkoutCmd = &cobra.Command{
 			branches = utils.GetLocalBranches()
 		}
 
+		// Prioritize devBaseBranch, then productionBranch, then the remaining branches.
+		if config := utils.ReadConfig(); config != nil {
+			branches = utils.SortBranchesForCheckout(branches, config.DevBaseBranch, config.ProductionBranch)
+		}
+
 		utils.BuildCommandList(branches)
 	},
 }

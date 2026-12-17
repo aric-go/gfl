@@ -22,6 +22,8 @@ gfl b <bug-name>
 1. `git fetch origin`
 2. `git checkout -b fix/<nickname>/<name> origin/<devBaseBranch>`
 
+若配置 `autoPublish: true`，创建成功后会立即推送并设置上游分支，等同于自动运行一次 [`gfl publish`](/commands/publish)。默认 `false`。
+
 ## 使用示例
 
 **基本用法**

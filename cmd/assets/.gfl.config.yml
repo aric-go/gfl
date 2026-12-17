@@ -9,3 +9,5 @@ hotfixPrefix: hotfix         # Prefix for hotfix branches
 platform: github
 # Branch case format: lower, upper, snake, camel, pascal, kebab, original
 branchCaseFormat: original
+# Auto publish newly created branches to remote (start/bugfix/hotfix)
+autoPublish: false

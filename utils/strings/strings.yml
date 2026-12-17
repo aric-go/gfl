@@ -81,6 +81,7 @@ zh-CN:
     short: "发布当前分支(alias: p)"
     pushing: " 正在推送当前分支到远程仓库 \n"
     success: "已推送当前分支到远程仓库，并设置上游分支"
+    auto_publish: "🚀 autoPublish 已开启，自动发布到远程"
 
   # Hotfix command
   hotfix:
@@ -271,6 +272,7 @@ zh-CN:
     hotfix_prefix: "热修复分支前缀"
     branch_case_format: "分支名称格式"
     platform: "PR/MR 平台"
+    auto_publish: "创建分支后自动发布"
     example_feature_branch: "示例功能分支"
     config_sources_title: "\n📁 配置来源详情:\n"
     custom_config_file: "🎯 自定义配置: %s (GFL_CONFIG_FILE)\n"
@@ -445,6 +447,7 @@ en-US:
     short: "Publish current branch (alias: p)"
     pushing: " Pushing current branch to remote repository \n"
     success: "Pushed current branch to remote repository and set upstream branch"
+    auto_publish: "🚀 autoPublish enabled, publishing to remote automatically"
 
   # Hotfix command
   hotfix:
@@ -635,6 +638,7 @@ en-US:
     hotfix_prefix: "Hotfix Branch Prefix"
     branch_case_format: "Branch Case Format"
     platform: "PR/MR Platform"
+    auto_publish: "Auto Publish After Branch Creation"
     example_feature_branch: "Example Feature Branch"
     config_sources_title: "\n📁 Configuration Source Details:\n"
     custom_config_file: "🎯 Custom Config: %s (GFL_CONFIG_FILE)\n"

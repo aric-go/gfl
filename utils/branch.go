@@ -152,3 +152,77 @@ func formatString(s, format string) string {
 		return s
 	}
 }
+
+// SortBranchesForCheckout normalizes raw `git branch` output and orders branches
+// for the interactive checkout list with the following priority:
+//
+//  1. devBaseBranch (when it exists in the list)
+//  2. productionBranch (when it exists and differs from devBaseBranch)
+//  3. All remaining branches, preserving their original relative order
+//
+// Raw `git branch` lines carry a leading marker (`* ` for the current branch and
+// two spaces for the others). Those markers are stripped so the displayed option
+// is a clean branch name that can be passed directly to `git checkout`.
+//
+// Parameters:
+//   - branches: Raw branch lines from GetLocalBranches (may contain `*` / whitespace)
+//   - devBranch: Configured devBaseBranch (empty values are ignored)
+//   - prodBranch: Configured productionBranch (empty values are ignored)
+//
+// Returns:
+//   - []string: Normalized, de-duplicated and prioritized branch names
+//
+// Example:
+//
+//	Input:  ["* main", "  beta", "  feature/x", "  develop"]
+//	Config: devBranch="develop", prodBranch="main"
+//	Output: ["develop", "main", "beta", "feature/x"]
+func SortBranchesForCheckout(branches []string, devBranch, prodBranch string) []string {
+	if len(branches) == 0 {
+		return []string{}
+	}
+
+	// Strip the git branch marker and surrounding whitespace, drop empties and duplicates.
+	normalized := make([]string, 0, len(branches))
+	seen := make(map[string]bool, len(branches))
+	for _, branch := range branches {
+		name := strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(branch), "*"))
+		name = strings.TrimSpace(name)
+		if name == "" || seen[name] {
+			continue
+		}
+		seen[name] = true
+		normalized = append(normalized, name)
+	}
+
+	// Only promote branches that actually exist in the list.
+	devBranch = strings.TrimSpace(devBranch)
+	prodBranch = strings.TrimSpace(prodBranch)
+
+	priority := make([]string, 0, 2)
+	if devBranch != "" && seen[devBranch] {
+		priority = append(priority, devBranch)
+	}
+	if prodBranch != "" && prodBranch != devBranch && seen[prodBranch] {
+		priority = append(priority, prodBranch)
+	}
+
+	if len(priority) == 0 {
+		return normalized
+	}
+
+	prioritized := make(map[string]bool, len(priority))
+	for _, branch := range priority {
+		prioritized[branch] = true
+	}
+
+	result := make([]string, 0, len(normalized))
+	result = append(result, priority...)
+	for _, branch := range normalized {
+		if !prioritized[branch] {
+			result = append(result, branch)
+		}
+	}
+
+	return result
+}

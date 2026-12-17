@@ -81,6 +81,10 @@ var configCmd = &cobra.Command{
 					if source.Config.PlatformSet {
 						return source.Name
 					}
+				case "autoPublish":
+					if source.Config.AutoPublishSet {
+						return source.Name
+					}
 				}
 			}
 
@@ -178,6 +182,13 @@ var configCmd = &cobra.Command{
 			strings.GetPath("config.platform"),
 			colorizeValue(finalConfig.Platform, platformSource),
 			colorizeSource(platformSource),
+		})
+
+		autoPublishSource := getSource("autoPublish")
+		t.AppendRow(table.Row{
+			strings.GetPath("config.auto_publish"),
+			colorizeValue(fmt.Sprintf("%v", finalConfig.AutoPublish), autoPublishSource),
+			colorizeSource(autoPublishSource),
 		})
 
 		t.AppendSeparator()

@@ -36,6 +36,8 @@ gfl s <feature-name>
 
 基础分支优先级：`--base` 参数 > 当前分支（当 `--base=@`）> `config.DevBaseBranch`。
 
+若配置 `autoPublish: true`，创建成功后会立即执行 `git push -u origin HEAD`，等同于自动运行一次 [`gfl publish`](/commands/publish)。默认 `false`，详见[配置](/configuration)。
+
 ## 使用示例
 
 **默认从开发分支创建**
