@@ -42,18 +42,13 @@ gfl setup [flags] -y       # 执行
 
 ```bash
 $ gfl setup
-Preview mode (nothing executed). Would perform:
-  1. Write config /path/to/repo/.gfl.config.yml: devBaseBranch=beta, productionBranch=main
-  2. Set beta as the default branch:
-     - git config init.defaultBranch beta
-     - git remote set-head origin beta
-     - gh repo edit --default-branch beta
-Add -y / --confirm to execute, e.g. gfl setup -y
+Preview (nothing executed): devBaseBranch=beta, productionBranch=main, default branch=beta
+Add -y to execute
 ```
 
 ## 执行内容
 
-带 `-y` 时依次执行预览中列出的操作：
+带 `-y` 时执行以下操作：
 
 ### 第一步：写入配置
 

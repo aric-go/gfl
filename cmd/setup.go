@@ -51,15 +51,11 @@ var setupCmd = &cobra.Command{
 		info := utils.ReadConfigWithSources()
 		dev, prod := resolveSetupBranches(info)
 		configPath := utils.GetSetupConfigPath()
-		ops := utils.SetupPlan(configPath, dev, prod, utils.GetPlatform())
 
 		confirm, _ := cmd.Flags().GetBool("confirm")
 		if !confirm {
-			// Dry-run: show what would happen, execute nothing.
-			fmt.Print(str.GetPath("setup.preview_title"))
-			for _, op := range ops {
-				fmt.Print(op)
-			}
+			// Dry-run: show a compact summary, execute nothing.
+			fmt.Printf(str.GetPath("setup.preview"), dev, prod, dev)
 			fmt.Print(str.GetPath("setup.preview_hint"))
 			return
 		}

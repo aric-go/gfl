@@ -55,24 +55,6 @@ func IsGitRepository() bool {
 	return err == nil && strings.TrimSpace(string(out)) == "true"
 }
 
-// SetupPlan builds the human-readable list of operations setup will perform.
-// Preview and execution share this list so they can never drift apart.
-func SetupPlan(configPath, dev, prod, platform string) []string {
-	ops := []string{
-		fmt.Sprintf(str.GetPath("setup.op_config"), configPath, dev, prod),
-		fmt.Sprintf(str.GetPath("setup.op_default"), dev),
-		fmt.Sprintf(str.GetPath("setup.op_cmd"), "git config init.defaultBranch "+dev),
-		fmt.Sprintf(str.GetPath("setup.op_cmd"), "git remote set-head origin "+dev),
-	}
-	switch platform {
-	case "github":
-		ops = append(ops, fmt.Sprintf(str.GetPath("setup.op_cmd"), "gh repo edit --default-branch "+dev))
-	case "gitlab":
-		ops = append(ops, fmt.Sprintf(str.GetPath("setup.op_cmd"), "glab api -X PUT projects/:id -f default_branch="+dev))
-	}
-	return ops
-}
-
 // UpdateYamlKeys updates existing top-level scalar keys in a YAML file, or
 // appends them when missing. Comments and the formatting of unrelated lines
 // are preserved. A missing file is created.

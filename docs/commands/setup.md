@@ -56,11 +56,9 @@ if dev == "" {
 // production 同理，默认 "main"
 ```
 
-## 操作清单（预览与执行共用）
+## 目标配置文件
 
-`utils.SetupPlan()` 生成操作描述，`-y` 与否都基于同一份清单，避免预览与实际行为不一致。
-
-目标配置文件 `utils.GetSetupConfigPath()`：
+`utils.GetSetupConfigPath()` 按以下顺序确定写入目标：
 
 1. `GFL_CONFIG_FILE` 指定的文件
 2. 优先级最高的现有配置（本地 > 全局）
@@ -102,13 +100,8 @@ glab api -X PUT projects/:id -f default_branch=beta
 ```bash
 # 预览：无配置、无参数
 $ gfl setup
-Preview mode (nothing executed). Would perform:
-  1. Write config /path/to/repo/.gfl.config.yml: devBaseBranch=beta, productionBranch=main
-  2. Set beta as the default branch:
-     - git config init.defaultBranch beta
-     - git remote set-head origin beta
-     - gh repo edit --default-branch beta
-Add -y / --confirm to execute, e.g. gfl setup -y
+Preview (nothing executed): devBaseBranch=beta, productionBranch=main, default branch=beta
+Add -y to execute
 
 # 执行
 $ gfl setup -y
@@ -120,7 +113,7 @@ $ gfl setup -y
 
 ## 注意事项
 
-- 不加 `-y` 永远只预览，适合先确认将修改的配置路径与分支名
+- 不加 `-y` 永远只预览，适合先确认将要使用的分支名
 - 默认分支设为 `devBaseBranch`（开发分支），而非生产分支
 - 远程默认分支设置属于写操作，依赖平台 CLI 与相应权限；失败时请手动在平台设置，或安装并登录 `gh` / `glab` 后重试
 - 分支名取自定义值或配置值；无配置时使用 `beta` / `main`，与内置默认 `dev` / `main` 不同
