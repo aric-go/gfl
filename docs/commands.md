@@ -228,31 +228,31 @@ gfl hf fix-critical-bug
 - 分支命名格式：`hotfix/<nickname>/<hotfix-name>`
 - 用于紧急修复生产环境问题
 
-### 8. sweep - 清理分支
+### 8. delete - 清理分支
 
 清理包含特定关键词的本地和远程分支。
 
 ```bash
 # 清理包含关键词的分支（默认清理本地）
-gfl sweep feature
+gfl delete feature
 
 # 只清理本地分支
-gfl sweep feature --local
-gfl sweep feature -l
+gfl delete feature --local
+gfl delete feature -l
 
 # 只清理远程分支
-gfl sweep feature --remote
-gfl sweep feature -r
+gfl delete feature --remote
+gfl delete feature -r
 
 # 同时清理本地和远程分支
-gfl sweep feature --local --remote
+gfl delete feature --local --remote
 
 # 自动确认操作（不询问）
-gfl sweep feature --confirm
-gfl sweep feature -y
+gfl delete feature --confirm
+gfl delete feature -y
 
 # 使用别名
-gfl clean feature
+gfl del feature
 gfl rm feature
 ```
 
@@ -458,10 +458,10 @@ gfl tag --type minor
 
 ```bash
 # 清理所有已合并的功能分支
-gfl sweep feature --confirm
+gfl delete feature --confirm
 
 # 清理所有远程已合并分支
-gfl sweep --remote --confirm
+gfl delete --remote --confirm
 ```
 
 ## 故障排除

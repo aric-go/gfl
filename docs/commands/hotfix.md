@@ -188,7 +188,7 @@ git cherry-pick <hotfix-commit-hash>
 git push origin develop
 
 # 9. 清理热修复分支
-gfl sweep critical-security-fix --local
+gfl delete critical-security-fix --local
 ```
 
 ### 紧急发布流程
@@ -256,7 +256,7 @@ gfl tag --type patch
 # v1.2.3 → v1.2.4
 
 # 8. 清理分支
-gfl sweep login-page-crash --local
+gfl delete login-page-crash --local
 ```
 
 ## 错误处理
@@ -334,7 +334,7 @@ gfl sweep login-page-crash --local
 - `gfl publish`: 发布分支
 - `gfl pr`: 创建 Pull Request
 - `gfl tag`: 创建版本标签
-- `glf sweep`: 清理分支
+- `glf delete`: 清理分支
 - `gfl checkout`: 切换分支
 
 ## 配置依赖
@@ -363,8 +363,8 @@ gfl hotfix production-bug
 gfl release --type hotfix
 ```
 
-### 与 Sweep 命令协作
+### 与 Delete 命令协作
 ```bash
 # 清理已修复的热修复分支
-gfl sweep critical-fix --local --confirm
+gfl delete critical-fix --local --confirm
 ```

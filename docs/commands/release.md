@@ -239,7 +239,7 @@ git merge releases/release-v1.2.0
 git push origin develop
 
 # 10. 清理发布分支（可选）
-gfl sweep releases/release-v1.2.0 --local
+gfl delete releases/release-v1.2.0 --local
 ```
 
 ### 热修复发布流程
@@ -468,7 +468,7 @@ jobs:
 - `gfl hotfix`: 创建热修复分支
 - `gfl fetch`: 同步远程仓库
 - `gfl checkout`: 切换分支
-- `gfl sweep`: 清理分支
+- `gfl delete`: 清理分支
 - `git tag`: 原生标签命令
 
 ## 配置依赖

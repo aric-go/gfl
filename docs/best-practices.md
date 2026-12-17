@@ -84,7 +84,7 @@ gfl pr --open
 
 # 5. 代码审查通过后合并
 # 6. 清理本地分支
-gfl sweep feature-name --local --confirm
+gfl delete feature-name --local --confirm
 ```
 
 ### 紧急修复流程
@@ -116,7 +116,7 @@ gfl release --type minor
 gfl tag --type minor
 
 # 4. 清理已完成的开发分支
-gfl sweep feature --confirm
+gfl delete feature --confirm
 ```
 
 ## 代码质量管理
@@ -227,13 +227,13 @@ gfl fetch
 
 ```bash
 # 定期清理已合并的功能分支
-gfl sweep feature --confirm
+gfl delete feature --confirm
 
 # 清理远程已合并分支
-gfl sweep --remote --confirm
+gfl delete --remote --confirm
 
 # 清理旧的发布分支
-gfl sweep release --confirm
+gfl delete release --confirm
 ```
 
 ## 安全考虑

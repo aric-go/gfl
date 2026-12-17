@@ -485,7 +485,7 @@ fi
    git gc --prune=now
 
    # 删除不必要的分支
-   gfl sweep feature --local --confirm
+   gfl delete feature --local --confirm
    ```
 
 ## 性能考虑

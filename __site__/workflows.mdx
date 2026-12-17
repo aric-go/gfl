@@ -45,7 +45,7 @@ gfl p
 gfl pr --open
 
 # 5. 合并后清理
-gfl sweep feature --confirm
+gfl delete feature --confirm
 ```
 
 提交历史较乱时，可在提 PR 前整理：
@@ -91,15 +91,15 @@ gfl sync            # 通过 gh 创建 PR，走代码审查
 ```bash
 gfl release --type minor   # 创建 releases/release-x.x.x
 gfl tag --type minor       # 创建并推送标签
-gfl sweep release --confirm
+gfl delete release --confirm
 ```
 
 ## 分支清理
 
 ```bash
-gfl sweep feature              # 本地包含 feature 的分支
-gfl sweep feature --remote     # 远程分支
-gfl sweep feature -l -r -e -y  # 本地+远程、精确匹配、免确认
+gfl delete feature              # 本地包含 feature 的分支
+gfl delete feature --remote     # 远程分支
+gfl delete feature -l -r -e -y  # 本地+远程、精确匹配、免确认
 ```
 
 当前所在分支不会被删除；默认仍需交互确认，除非传入 `--confirm`。

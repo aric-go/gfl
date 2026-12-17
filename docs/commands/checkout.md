@@ -326,7 +326,7 @@ gfl co
 
 - `gfl start`: 创建新分支
 - `gfl publish`: 发布当前分支
-- `gfl sweep`: 清理分支
+- `gfl delete`: 清理分支
 - `git branch`: 原生 Git 分支命令
 
 ## 故障排除

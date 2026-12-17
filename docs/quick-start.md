@@ -94,7 +94,7 @@ gfl rv -o
 | `gfl rebase`   | 更新当前分支      | `gfl rb`            |
 | `gfl release`  | 创建发布版本      | `gfl rel -t minor`  |
 | `gfl tag`      | 创建版本标签      | `gfl t -t patch`    |
-| `gfl sweep`    | 清理分支          | `gfl rm feature -y` |
+| `gfl delete`    | 清理分支          | `gfl rm feature -y` |
 
 ## 下一步
 

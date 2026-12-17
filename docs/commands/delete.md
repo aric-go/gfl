@@ -1,18 +1,18 @@
-# GFL Sweep 命令技术文档
+# GFL Delete 命令技术文档
 
 ## 概述
 
-`gfl sweep` 命令用于清理包含特定关键词的分支，支持清理本地分支和远程分支，别名包括 `clean` 和 `rm`。
+`gfl delete` 命令用于清理包含特定关键词的分支，支持清理本地分支和远程分支，别名包括 `del` 和 `rm`。
 
 ## 实现原理
 
 ### 1. 命令定义
 
 ```go
-var sweepCmd = &cobra.Command{
-    Use:     "sweep [keyword]",
-    Aliases: []string{"clean", "rm"},
-    Short:   "Clean branches containing specific keywords",
+var deleteCmd = &cobra.Command{
+    Use:     "delete [keyword]",
+    Aliases: []string{"del", "rm"},
+    Short:   "Delete branches containing specific keywords",
     Args:    cobra.ExactArgs(1),
     Run: func(cmd *cobra.Command, args []string) {
         // 实现逻辑
@@ -28,7 +28,7 @@ keyword := args[0]
 confirm, _ := cmd.Flags().GetBool("confirm")
 
 if !localFlag && !remoteFlag {
-    utils.Error(strings.GetPath("sweep.local_remote_required"))
+    utils.Error(strings.GetPath("delete.local_remote_required"))
     return
 }
 ```
@@ -37,11 +37,11 @@ if !localFlag && !remoteFlag {
 根据标志分别执行本地和远程分支清理：
 ```go
 if localFlag {
-    cleanLocalBranches(keyword, confirm)
+    deleteLocalBranches(keyword, confirm)
 }
 
 if remoteFlag {
-    cleanRemoteBranches(keyword, confirm)
+    deleteRemoteBranches(keyword, confirm)
 }
 ```
 
@@ -97,7 +97,7 @@ git push origin --delete feature/aric/user-auth
 
 ### 4. 完整 Shell 命令展示原理
 
-以下是 `gfl sweep` 命令的完整执行过程和对应的 shell 命令：
+以下是 `gfl delete` 命令的完整执行过程和对应的 shell 命令：
 
 #### 步骤 0: 初始化检查
 ```bash
@@ -113,7 +113,7 @@ git status --porcelain
 ```
 
 #### 步骤 1: 参数解析和验证
-假设用户执行：`gfl sweep feature --local --remote --confirm`
+假设用户执行：`gfl delete feature --local --remote --confirm`
 
 ```bash
 # GFL 解析参数，等效的 shell 命令：
@@ -207,7 +207,7 @@ fi
 #### 步骤 4: 完整执行示例
 ```bash
 # 用户执行
-$ gfl sweep aric --local --remote --confirm
+$ gfl delete aric --local --remote --confirm
 
 # GFL 内部执行序列:
 # 1. 检查 Git 仓库
@@ -289,7 +289,7 @@ To github.com:user/repo.git
 #### 预览模式示例
 ```bash
 # 用户执行预览模式
-$ gfl sweep feature --local
+$ gfl delete feature --local
 
 # GFL 显示将要删除的分支，但不执行删除
 # Preview mode - would delete these local branches:
@@ -305,11 +305,11 @@ $ gfl sweep feature --local
 ##### 场景 1: 未指定操作类型
 ```bash
 # 用户执行
-$ gfl sweep feature
+$ gfl delete feature
 
 # GFL 验证参数失败
 # Error: Must specify --local or --remote (or both)
-# Usage: gfl sweep <keyword> [--local] [--remote] [--confirm]
+# Usage: gfl delete <keyword> [--local] [--remote] [--confirm]
 ```
 
 ##### 场景 2: 尝试删除当前分支
@@ -319,7 +319,7 @@ $ git branch --show-current
 feature/aric/current-work
 
 # 尝试清理 aric 分支
-$ gfl sweep aric --local --confirm
+$ gfl delete aric --local --confirm
 
 # GFL 过滤掉当前分支
 # Preview mode - would delete these local branches:
@@ -355,7 +355,7 @@ fatal: Could not read from remote repository.
 ##### 场景 5: 没有匹配的分支
 ```bash
 # 搜索不存在的关键词
-$ gfl sweep nonexistent --local --remote
+$ gfl delete nonexistent --local --remote
 
 # GFL 输出结果
 # No local branches matching 'nonexistent' found
@@ -368,19 +368,19 @@ $ gfl sweep nonexistent --local --remote
 ##### 场景 1: 批量清理已合并分支
 ```bash
 # 清理所有已合并到 develop 的功能分支
-$ gfl sweep "feature/" --local --confirm
+$ gfl delete "feature/" --local --confirm
 
 # 只清理特定开发者的分支
-$ gfl sweep "feature/aric/" --local --remote --confirm
+$ gfl delete "feature/aric/" --local --remote --confirm
 ```
 
 ##### 场景 2: 清理旧的测试分支
 ```bash
 # 清理所有测试分支
-$ gfl sweep "test-" --local --remote --confirm
+$ gfl delete "test-" --local --remote --confirm
 
 # 清理所有带有 "temp" 关键词的分支
-$ gfl sweep temp --local --confirm
+$ gfl delete temp --local --confirm
 ```
 
 ##### 场景 3: 定期清理脚本
@@ -390,11 +390,11 @@ $ gfl sweep temp --local --confirm
 
 # 清理一个月前的功能分支
 echo "Cleaning old feature branches..."
-gfl sweep "feature/" --local --confirm
+gfl delete "feature/" --local --confirm
 
 # 清理已合并的修复分支
 echo "Cleaning merged fix branches..."
-gfl sweep "fix/" --local --confirm
+gfl delete "fix/" --local --confirm
 
 echo "Cleanup completed!"
 ```
@@ -408,9 +408,9 @@ echo "Cleanup completed!"
 - **匹配方式**: 包含匹配（分支名称包含关键词即匹配）
 - **示例**:
   ```bash
-  gfl sweep user-auth      # 删除包含 "user-auth" 的分支
-  gfl sweep feature        # 删除所有功能分支
-  gfl sweep aric          # 删除开发者 aric 的所有分支
+  gfl delete user-auth      # 删除包含 "user-auth" 的分支
+  gfl delete feature        # 删除所有功能分支
+  gfl delete aric          # 删除开发者 aric 的所有分支
   ```
 
 ### `--local, -l`
@@ -438,37 +438,37 @@ echo "Cleanup completed!"
 ### 1. 清理已合并的功能分支
 ```bash
 # 预览要删除的功能分支
-gfl sweep feature --local
+gfl delete feature --local
 
 # 确认删除
-gfl sweep feature --local --confirm
+gfl delete feature --local --confirm
 
 # 同时清理本地和远程
-gfl sweep feature --local --remote --confirm
+gfl delete feature --local --remote --confirm
 ```
 
 ### 2. 清理特定开发者的分支
 ```bash
 # 清理开发者 aric 的所有分支
-gfl sweep aric --local --confirm
+gfl delete aric --local --confirm
 
 # 只清理 aric 的功能分支
-gfl sweep feature/aric --remote --confirm
+gfl delete feature/aric --remote --confirm
 ```
 
 ### 3. 清理特定功能的分支
 ```bash
 # 清理所有与用户认证相关的分支
-gfl sweep auth --local --remote --confirm
+gfl delete auth --local --remote --confirm
 
 # 清理测试分支
-gfl sweep test --local --confirm
+gfl delete test --local --confirm
 ```
 
 ### 4. 使用别名
 ```bash
 # 使用 clean 别名
-gfl clean feature --local --confirm
+gfl del feature --local --confirm
 
 # 使用 rm 别名
 gfl rm hotfix --remote --confirm
@@ -547,13 +547,13 @@ for _, branch := range str.Split(string(branches), "\n") {
 ### 基本使用
 ```bash
 # 预览要删除的功能分支
-gfl sweep feature --local
+gfl delete feature --local
 # 输出: 将删除: feature/aric/user-auth
 # 输出: 将删除: feature/aric/payment-system
 # 输出: 跳过确认操作
 
 # 确认删除
-gfl sweep feature --local --confirm
+gfl delete feature --local --confirm
 # 输出: 正在删除本地分支...
 # 输出: 分支 feature/aric/user-auth 删除成功
 # 输出: 分支 feature/aric/payment-system 删除成功
@@ -562,25 +562,25 @@ gfl sweep feature --local --confirm
 ### 清理远程分支
 ```bash
 # 预览远程分支删除
-gfl sweep feature --remote
+gfl delete feature --remote
 # 输出: 将删除: origin/feature/aric/user-auth
 
 # 确认删除远程分支
-gfl sweep feature --remote --confirm
+gfl delete feature --remote --confirm
 # 输出: 正在删除远程分支...
 # 输出: 分支 origin/feature/aric/user-auth 删除成功
 ```
 
 ### 同时清理本地和远程
 ```bash
-gfl sweep completed --local --remote --confirm
+gfl delete completed --local --remote --confirm
 # 清理所有包含 "completed" 的本地和远程分支
 ```
 
 ### 使用别名
 ```bash
-gfl clean test --local --confirm      # 等同于 gfl sweep
-gfl rm old-feature --remote --confirm  # 等同于 gfl sweep
+gfl del test --local --confirm      # 等同于 gfl delete
+gfl rm old-feature --remote --confirm  # 等同于 gfl delete
 ```
 
 ## 错误处理
@@ -590,19 +590,19 @@ gfl rm old-feature --remote --confirm  # 等同于 gfl sweep
 1. **"必须指定 --local 或 --remote"**
    ```bash
    # 错误用法
-   gfl sweep feature
+   gfl delete feature
 
    # 正确用法
-   gfl sweep feature --local
-   gfl sweep feature --remote
-   gfl sweep feature --local --remote
+   gfl delete feature --local
+   gfl delete feature --remote
+   gfl delete feature --local --remote
    ```
 
 2. **"无法删除当前分支"**
    ```bash
    # 切换到其他分支
    git checkout main
-   gfl sweep feature --local --confirm
+   gfl delete feature --local --confirm
    ```
 
 3. **"分支未合并，删除失败"**
@@ -612,7 +612,7 @@ gfl rm old-feature --remote --confirm  # 等同于 gfl sweep
 
    # 或先合并再删除
    git merge branch-name
-   gfl sweep feature --local --confirm
+   gfl delete feature --local --confirm
    ```
 
 4. **"远程分支删除权限不足"**
@@ -627,9 +627,9 @@ gfl rm old-feature --remote --confirm  # 等同于 gfl sweep
 5. **"匹配到重要分支"**
    ```bash
    # 使用更具体的关键词
-   gfl sweep "feature/aric/old" --local --confirm
+   gfl delete "feature/aric/old" --local --confirm
    # 而不是
-   gfl sweep feature --local --confirm
+   gfl delete feature --local --confirm
    ```
 
 ## 最佳实践
@@ -637,34 +637,34 @@ gfl rm old-feature --remote --confirm  # 等同于 gfl sweep
 ### 1. 安全删除流程
 ```bash
 # 1. 预览匹配的分支
-gfl sweep feature --local
+gfl delete feature --local
 
 # 2. 仔细检查匹配结果
 # 确认没有匹配到重要分支
 
 # 3. 确认删除
-gfl sweep feature --local --confirm
+gfl delete feature --local --confirm
 ```
 
 ### 2. 定期清理策略
 ```bash
 # 每周清理已合并的功能分支
-gfl sweep "feature/" --local --remote --confirm
+gfl delete "feature/" --local --remote --confirm
 
 # 每月清理修复分支
-gfl sweep "fix/" --local --confirm
+gfl delete "fix/" --local --confirm
 ```
 
 ### 3. 关键词选择策略
 ```bash
 # 使用具体的关键词
-gfl sweep "completed-feature" --local --confirm
+gfl delete "completed-feature" --local --confirm
 
 # 避免使用过于宽泛的关键词
-# 不要这样: gfl sweep f --local --confirm
+# 不要这样: gfl delete f --local --confirm
 
 # 使用开发者名称
-gfl sweep "aric/merged" --local --confirm
+gfl delete "aric/merged" --local --confirm
 ```
 
 ### 4. 团队协作建议
@@ -696,7 +696,7 @@ done
 ```bash
 # 一次性清理多种类型的分支
 for keyword in "completed" "old" "test" "demo"; do
-    gfl sweep $keyword --local --confirm
+    gfl delete $keyword --local --confirm
 done
 ```
 
@@ -714,7 +714,7 @@ jobs:
     steps:
       - uses: actions/checkout@v3
       - name: Cleanup completed features
-        run: gfl sweep completed --local --confirm
+        run: gfl delete completed --local --confirm
 ```
 
 ## 相关命令
@@ -734,8 +734,8 @@ jobs:
 
 ### 与 Prune 操作结合
 ```bash
-# GFL sweep + Git prune 完整清理
-gfl sweep completed --local --confirm
+# GFL delete + Git prune 完整清理
+gfl delete completed --local --confirm
 git remote prune origin
 ```
 
@@ -743,5 +743,5 @@ git remote prune origin
 ```bash
 # 切换分支并清理
 git checkout main
-gfl sweep feature --local --confirm
+gfl delete feature --local --confirm
 ```

@@ -205,7 +205,7 @@ gfl pr
 # 5. 等待代码审查...
 
 # 6. 合并后清理分支
-gfl sweep user-authentication --local
+gfl delete user-authentication --local
 ```
 
 ### 版本发布流程
@@ -328,4 +328,4 @@ gfl publish
 - `gfl publish`: 发布分支
 - `gfl checkout`: 切换分支
 - `gfl fetch`: 同步仓库
-- `gfl sweep`: 清理分支
+- `gfl delete`: 清理分支

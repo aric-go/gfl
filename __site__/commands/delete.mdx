@@ -1,18 +1,18 @@
 ---
-title: sweep
+title: delete
 description: 按关键词清理本地和/或远程分支
 ---
 
-# sweep
+# delete
 
 按关键词批量删除分支，支持本地与远程。提供确认提示，防止误删。
 
-别名：`clean`、`rm`
+别名：`del`、`rm`
 
 ## 语法
 
 ```bash
-gfl sweep <keyword> [flags]
+gfl delete <keyword> [flags]
 gfl rm <keyword>
 ```
 
@@ -40,38 +40,38 @@ gfl rm <keyword>
 **先预览要清理的分支**
 
 ```bash
-gfl sweep feature -l
+gfl delete feature -l
 # 列出本地包含 feature 的分支，不删除
 ```
 
 **清理本地分支**
 
 ```bash
-gfl sweep feature -l -y
+gfl delete feature -l -y
 ```
 
 **同时清理本地与远程**
 
 ```bash
-gfl sweep feature -l -r -y
+gfl delete feature -l -r -y
 ```
 
 **精确匹配指定分支**
 
 ```bash
-gfl sweep feature/afei/old-login -e -l -r -y
+gfl delete feature/afei/old-login -e -l -r -y
 ```
 
 **使用别名**
 
 ```bash
 gfl rm feature -l -y
-gfl clean bugfix -r -y
+gfl del bugfix -r -y
 ```
 
 ## 注意
 
-- 删除远程分支不可撤销，请先预览（`gfl sweep <keyword> -r`）确认列表
+- 删除远程分支不可撤销，请先预览（`gfl delete <keyword> -r`）确认列表
 - `--force` 主要用于本地未合并分支；远程删除本身不检查合并状态
 - 加 `-y` 会跳过所有确认，请谨慎
 

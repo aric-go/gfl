@@ -104,7 +104,7 @@ func updateCommandDescriptions() {
 - `tag`: Tag command strings
 - `pr`: Pull request command strings
 - `checkout`: Interactive checkout command strings
-- `sweep`: Branch cleanup command strings
+- `delete`: Branch cleanup command strings
 - `sync`: Repository sync command strings
 - `release`: Release command strings
 - `config`: Configuration command strings

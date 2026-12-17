@@ -40,7 +40,7 @@ const commandGroups: CommandGroup[] = [
       { text: 'sync · 同步分支', link: '/commands/sync' },
       { text: 'rebase · 变基', link: '/commands/rebase' },
       { text: 'squash · 压缩提交', link: '/commands/squash' },
-      { text: 'sweep · 清理分支', link: '/commands/sweep' },
+      { text: 'delete · 清理分支', link: '/commands/delete' },
     ],
   },
   {

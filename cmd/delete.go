@@ -18,10 +18,10 @@ var (
   forceFlag    bool
 )
 
-var sweepCmd = &cobra.Command{
-  Use:     "sweep [keyword]",
-  Aliases: []string{"clean", "rm"},
-  Short:   "Clean branches containing specific keywords (alias: clean, rm)",
+var deleteCmd = &cobra.Command{
+  Use:     "delete [keyword]",
+  Aliases: []string{"del", "rm"},
+  Short:   "Delete branches containing specific keywords (alias: del, rm)",
   Args:    cobra.ExactArgs(1), // 需要一个关键词参数
   Run: func(cmd *cobra.Command, args []string) {
     keyword := args[0]
@@ -30,31 +30,31 @@ var sweepCmd = &cobra.Command{
 
     // 如果没有设置本地或远程标志，打印错误并返回
     if !localFlag && !remoteFlag {
-      utils.Error(strings.GetPath("sweep.local_remote_required"))
+      utils.Error(strings.GetPath("delete.local_remote_required"))
       return
     }
 
     if localFlag {
       // 清理本地分支
-      cleanLocalBranches(keyword, confirm, exactFlag, forceFlag)
+      deleteLocalBranches(keyword, confirm, exactFlag, forceFlag)
     }
 
     if remoteFlag {
       // 清理远程分支
-      cleanRemoteBranches(keyword, confirm, exactFlag)
+      deleteRemoteBranches(keyword, confirm, exactFlag)
     }
 
     if !confirm {
-      utils.Info(strings.GetPath("sweep.skip_confirm"))
+      utils.Info(strings.GetPath("delete.skip_confirm"))
     }
   },
 }
 
-func cleanLocalBranches(keyword string, confirm bool, exactMatch bool, force bool) {
+func deleteLocalBranches(keyword string, confirm bool, exactMatch bool, force bool) {
   // 获取本地分支列表
   branches, err := exec.Command("git", "branch").Output()
   if err != nil {
-    utils.Errorf(strings.GetPath("sweep.local_branches_error", err))
+    utils.Errorf(strings.GetPath("delete.local_branches_error", err))
     return
   }
 
@@ -77,10 +77,10 @@ func cleanLocalBranches(keyword string, confirm bool, exactMatch bool, force boo
       // 直接强制删除本地分支（未合并的分支也能删除）
       command := fmt.Sprintf("git branch -D %s", branch)
       if confirm {
-        if err := utils.RunCommandWithSpin(command, strings.GetPath("sweep.deleting_local")); err != nil {
-          utils.Errorf(strings.GetPath("sweep.delete_local_error", branch, err))
+        if err := utils.RunCommandWithSpin(command, strings.GetPath("delete.deleting_local")); err != nil {
+          utils.Errorf(strings.GetPath("delete.delete_local_error", branch, err))
         } else {
-          utils.Successf(strings.GetPath("sweep.delete_local_success", branch))
+          utils.Successf(strings.GetPath("delete.delete_local_success", branch))
         }
       } else {
         logRemove(branch, keyword)
@@ -89,11 +89,11 @@ func cleanLocalBranches(keyword string, confirm bool, exactMatch bool, force boo
   }
 }
 
-func cleanRemoteBranches(keyword string, confirm bool, exactMatch bool) {
+func deleteRemoteBranches(keyword string, confirm bool, exactMatch bool) {
   // 获取远程分支列表
   branches, err := exec.Command("git", "branch", "-r").Output()
   if err != nil {
-    utils.Errorf(strings.GetPath("sweep.remote_branches_error", err))
+    utils.Errorf(strings.GetPath("delete.remote_branches_error", err))
     return
   }
 
@@ -118,10 +118,10 @@ func cleanRemoteBranches(keyword string, confirm bool, exactMatch bool) {
     if shouldDelete {
       command := fmt.Sprintf("git push origin --delete %s", remoteBranch)
       if confirm {
-        if err := utils.RunCommandWithSpin(command, strings.GetPath("sweep.deleting_remote")); err != nil {
-          utils.Errorf(strings.GetPath("sweep.delete_remote_error", branch, err))
+        if err := utils.RunCommandWithSpin(command, strings.GetPath("delete.deleting_remote")); err != nil {
+          utils.Errorf(strings.GetPath("delete.delete_remote_error", branch, err))
         } else {
-          utils.Successf(strings.GetPath("sweep.delete_remote_success", branch))
+          utils.Successf(strings.GetPath("delete.delete_remote_success", branch))
         }
       } else {
         logRemove(branch, keyword)
@@ -134,14 +134,14 @@ func logRemove(branch string, keyword string) {
   colorBranch := color.GreenString(branch)
   colorKeyword := color.RedString(keyword)
   // list branches without confirm
-  msg := strings.GetPath("sweep.manual_delete", colorBranch, colorKeyword)
+  msg := strings.GetPath("delete.manual_delete", colorBranch, colorKeyword)
   utils.Infof(msg)
 }
 
 func init() {
-  sweepCmd.Flags().BoolVarP(&localFlag, "local", "l", false, strings.GetPath("sweep.local_flag"))
-  sweepCmd.Flags().BoolVarP(&remoteFlag, "remote", "r", false, strings.GetPath("sweep.remote_flag"))
-  sweepCmd.Flags().BoolVarP(&exactFlag, "exact", "e", false, strings.GetPath("sweep.exact_flag"))
-  sweepCmd.Flags().BoolVarP(&forceFlag, "force", "f", false, strings.GetPath("sweep.force_flag"))
-  rootCmd.AddCommand(sweepCmd)
+  deleteCmd.Flags().BoolVarP(&localFlag, "local", "l", false, strings.GetPath("delete.local_flag"))
+  deleteCmd.Flags().BoolVarP(&remoteFlag, "remote", "r", false, strings.GetPath("delete.remote_flag"))
+  deleteCmd.Flags().BoolVarP(&exactFlag, "exact", "e", false, strings.GetPath("delete.exact_flag"))
+  deleteCmd.Flags().BoolVarP(&forceFlag, "force", "f", false, strings.GetPath("delete.force_flag"))
+  rootCmd.AddCommand(deleteCmd)
 }

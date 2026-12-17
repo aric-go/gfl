@@ -119,13 +119,13 @@ func updateCommandDescriptions() {
 		prCmd.Flags().Lookup("open").Usage = strings.GetPath("pr.open_flag")
 	}
 
-	// Update sweep command
-	if sweepCmd != nil {
-		sweepCmd.Short = strings.GetPath("sweep.short")
-		sweepCmd.Flags().Lookup("local").Usage = strings.GetPath("sweep.local_flag")
-		sweepCmd.Flags().Lookup("remote").Usage = strings.GetPath("sweep.remote_flag")
-		sweepCmd.Flags().Lookup("exact").Usage = strings.GetPath("sweep.exact_flag")
-		sweepCmd.Flags().Lookup("force").Usage = strings.GetPath("sweep.force_flag")
+	// Update delete command
+	if deleteCmd != nil {
+		deleteCmd.Short = strings.GetPath("delete.short")
+		deleteCmd.Flags().Lookup("local").Usage = strings.GetPath("delete.local_flag")
+		deleteCmd.Flags().Lookup("remote").Usage = strings.GetPath("delete.remote_flag")
+		deleteCmd.Flags().Lookup("exact").Usage = strings.GetPath("delete.exact_flag")
+		deleteCmd.Flags().Lookup("force").Usage = strings.GetPath("delete.force_flag")
 	}
 
 	// Update release command

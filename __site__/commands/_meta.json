@@ -39,7 +39,7 @@
       { "type": "custom-link", "label": "sync · 同步分支", "link": "/commands/sync" },
       { "type": "custom-link", "label": "rebase · 变基", "link": "/commands/rebase" },
       { "type": "custom-link", "label": "squash · 压缩提交", "link": "/commands/squash" },
-      { "type": "custom-link", "label": "sweep · 清理分支", "link": "/commands/sweep" }
+      { "type": "custom-link", "label": "delete · 清理分支", "link": "/commands/delete" }
     ]
   },
   {

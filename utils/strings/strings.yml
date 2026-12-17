@@ -153,9 +153,9 @@ zh-CN:
     short: "交互式的git分支切换(alias: co)"
     choose_branch: "Choose a branch:"
 
-  # Sweep command
-  sweep:
-    short: "清理包含特定关键词的分支(alias: clean, rm)"
+  # Delete command
+  delete:
+    short: "删除包含特定关键词的分支(alias: del, rm)"
     local_remote_required: "请至少指定一个 --local 或 --remote 标志"
     skip_confirm: "🌱 如需跳过确认，请使用 -y 标志"
     local_branches_error: "获取本地分支列表失败: %v"
@@ -167,8 +167,8 @@ zh-CN:
     delete_remote_error: "删除远程分支 %s 失败: %v"
     delete_remote_success: "远程分支 %s 删除成功"
     manual_delete: "本地/远程分支 %s 包含关键词 %s，请手动删除"
-    local_flag: "清理本地分支"
-    remote_flag: "清理远程分支"
+    local_flag: "删除本地分支"
+    remote_flag: "删除远程分支"
     exact_flag: "精确匹配分支名"
     force_flag: "强制删除分支（使用 -D 代替 -d）"
 
@@ -517,9 +517,9 @@ en-US:
     short: "Interactive git branch switching (alias: co)"
     choose_branch: "Choose a branch:"
 
-  # Sweep command
-  sweep:
-    short: "Clean branches containing specific keywords (alias: clean, rm)"
+  # Delete command
+  delete:
+    short: "Delete branches containing specific keywords (alias: del, rm)"
     local_remote_required: "Please specify at least one --local or --remote flag"
     skip_confirm: "🌱 Use -y flag to skip confirmation"
     local_branches_error: "Failed to get local branch list: %v"
@@ -531,8 +531,8 @@ en-US:
     delete_remote_error: "Failed to delete remote branch %s: %v"
     delete_remote_success: "Remote branch %s deleted successfully"
     manual_delete: "Local/Remote branch %s contains keyword %s, please delete manually"
-    local_flag: "Clean local branches"
-    remote_flag: "Clean remote branches"
+    local_flag: "Delete local branches"
+    remote_flag: "Delete remote branches"
     exact_flag: "Exact match branch name"
     force_flag: "Force delete branch (use -D instead of -d)"
 

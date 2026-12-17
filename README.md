@@ -79,8 +79,8 @@ gfl p
 # Create a Pull Request
 gfl pr --open
 
-# Clean up merged branches
-gfl sweep feature --confirm
+# Delete merged branches
+gfl delete feature --confirm
 ```
 
 ## 📋 Command Reference
@@ -100,6 +100,7 @@ Available Commands:
   completion  Generate the autocompletion script for the specified shell
   config      View current configuration(alias: c)
   copy        Copy current branch to new branch(alias: cp)
+  delete      Delete branches containing specific keywords (alias: del, rm)
   fetch       Fetch remote repository and update all remote references(alias: f)
   help        Help about any command
   hotfix      Start a hotfix branch(alias: hf, hot)
@@ -114,7 +115,6 @@ Available Commands:
   setup       Read base branches and set dev as default (preview by default; -y to run)(alias: su)
   squash      Squash commits into one and force push (alias: sq)
   start       Start a new feature (alias: s)
-  sweep       Clean branches containing specific keywords (alias: clean, rm)
   sync        Sync production branch back to dev branch via PR
   tag         Create Git tag version(alias: t)
 

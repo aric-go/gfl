@@ -342,7 +342,7 @@ gfl pr
 # ... 团队审查 ...
 
 # 6. 清理分支
-gfl sweep user-profile --local
+gfl delete user-profile --local
 ```
 
 ### 与其他命令的协作
