@@ -14,11 +14,14 @@ var (
 	debugFlagValue bool
 )
 
+// version is injected at build time via -ldflags "-X cmd.version=<ver>".
+var version = "1.0.14"
+
 // rootCmd represents the base command when called without any subcommands
 var rootCmd = &cobra.Command{
 	Use:     "gfl",
 	Short:   "GitHub Flow CLI", // Will be updated after strings load
-	Version: "1.0.14",
+	Version: version,
 	Run: func(cmd *cobra.Command, args []string) {
 		utils.DisplayLogo()
 		fmt.Println() // Keep for spacing
@@ -51,7 +54,7 @@ func Execute() {
 
 func init() {
 	// Cobra will automatically add --version/-v flag when Version field is set
-	rootCmd.PersistentFlags().BoolP("confirm", "y", false, "Confirm operation") // Will be updated after strings load
+	rootCmd.PersistentFlags().BoolP("confirm", "y", false, "Confirm operation")                   // Will be updated after strings load
 	rootCmd.PersistentFlags().BoolVarP(&debugFlagValue, "debug", "d", false, "Enable debug mode") // Will be updated after strings load
 }
 
@@ -74,6 +77,13 @@ func updateCommandDescriptions() {
 		initCmd.Short = strings.GetPath("init.short")
 		initCmd.Flags().Lookup("force").Usage = strings.GetPath("init.force_flag")
 		initCmd.Flags().Lookup("nickname").Usage = strings.GetPath("init.nickname_flag")
+	}
+
+	// Update setup command
+	if setupCmd != nil {
+		setupCmd.Short = strings.GetPath("setup.short")
+		setupCmd.Flags().Lookup("dev").Usage = strings.GetPath("setup.dev_flag")
+		setupCmd.Flags().Lookup("production").Usage = strings.GetPath("setup.production_flag")
 	}
 
 	// Update publish command

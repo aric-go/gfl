@@ -111,6 +111,7 @@ Available Commands:
   release     Create GitHub release(alias: rl)
   rename      Rename a branch (supports local and remote)(alias: mv)
   restore     Restore files to unmodified state(alias: r)
+  setup       Initialize base branches and set dev as default (preview by default; -y to run)(alias: su)
   squash      Squash commits into one and force push (alias: sq)
   start       Start a new feature (alias: s)
   sweep       Clean branches containing specific keywords (alias: clean, rm)

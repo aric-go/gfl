@@ -1,8 +1,8 @@
 _default:
     @just --list
 
-# Build ldflags
-ldflags := '-s -w'
+# Shared build ldflags (version from vst)
+ldflags := '-s -w -X cmd.version=$(vst show)'
 name := "gfl"
 
 # aliases
@@ -31,7 +31,7 @@ macos-build:
 # Link the macOS binary into /usr/local/bin
 [group('macos')]
 macos-link:
-    ln -sf $(pwd)/dist/{{name}} /usr/local/bin/{{name}}
+    ln -sf "{{justfile_directory()}}/dist/{{name}}" /usr/local/bin/{{name}}
 
 # Remove the linked binary from /usr/local/bin
 [group('macos')]

@@ -11,9 +11,9 @@
     "build": "just macos-build",
     "bin:link": "just macos-link",
     "bin:unlink": "just macos-unlink",
-    "docs:dev": "rspress dev",
-    "docs:build": "rspress build",
-    "docs:preview": "rspress preview",
+    "docs": "rspress dev --base /gfl/",
+    "docs:build": "rspress build --base /gfl/",
+    "docs:preview": "rspress preview --base /gfl/",
     "release": "release-it"
   },
   "keywords": [

@@ -1,0 +1,102 @@
+---
+title: setup
+description: 初始化开发/生产基础分支，并将开发基础分支设为仓库默认分支
+---
+
+# setup
+
+初始化 `devBaseBranch` / `productionBranch`，并把 `devBaseBranch` 设为仓库的默认分支。别名 `su`。
+
+**默认行为是预览**：不带 `-y` 时只打印将要执行的操作，不做任何修改；确认后加 `-y` / `--confirm` 才真正执行。
+
+## 语法
+
+```bash
+gfl setup [flags]          # 预览
+gfl setup [flags] -y       # 执行
+```
+
+## 参数
+
+| 参数 | 别名 | 说明 |
+|------|------|------|
+| `--dev` | — | 开发基础分支名，默认 `beta` |
+| `--production` | — | 生产分支名，默认 `main` |
+| `--confirm` | `-y` | 确认执行；省略时仅预览 |
+
+全局参数 `--debug` 同样适用。
+
+## 分支名的确定
+
+按以下优先级取值：
+
+1. 命令行 `--dev` / `--production`
+2. 现有配置中的 `devBaseBranch` / `productionBranch`
+3. 默认值：`beta`（开发）、`main`（生产）
+
+因此，即使尚无配置文件，`gfl setup` 也能运行——此时采用 `beta` / `main`。
+
+## 预览模式
+
+不带 `-y` 时输出操作计划，不写配置、不改 Git：
+
+```bash
+$ gfl setup
+Preview mode (nothing executed). Would perform:
+  1. Write config /path/to/repo/.gfl.config.yml: devBaseBranch=beta, productionBranch=main
+  2. Set beta as the default branch:
+     - git config init.defaultBranch beta
+     - git remote set-head origin beta
+     - gh repo edit --default-branch beta
+Add -y / --confirm to execute, e.g. gfl setup -y
+```
+
+## 执行内容
+
+带 `-y` 时依次执行预览中列出的操作：
+
+### 第一步：写入配置
+
+将分支名写入配置文件，保留原有注释与字段。目标文件顺序：
+
+1. `GFL_CONFIG_FILE` 指定的文件（不存在则创建）
+2. 优先级最高的现有配置（本地 > 全局）
+3. 以上都没有时，在仓库根目录创建 `.gfl.config.yml`（仓库外则为当前目录）
+
+### 第二步：设为默认分支
+
+将 `devBaseBranch` 设为默认分支：
+
+1. `git config init.defaultBranch <dev>`：本地新建仓库的默认分支名
+2. `git remote set-head origin <dev>`：更新 `origin/HEAD`
+3. 根据 `platform` 更新远端默认分支：
+   - `github`：`gh repo edit --default-branch <dev>`
+   - `gitlab`：`glab api` 更新 `default_branch`
+
+远程设置依赖 `gh` / `glab` 命令与相应权限；命令缺失或调用失败时仅输出警告，不中断命令，本地设置仍然生效。
+
+## 使用示例
+
+**先预览，再执行**
+
+```bash
+gfl setup            # 预览
+gfl setup -y         # 确认执行
+```
+
+**显式指定分支名**
+
+```bash
+gfl setup --dev develop --production master       # 预览
+gfl su --dev develop --production master -y       # 执行（别名）
+```
+
+**从子目录执行**
+
+配置与 Git 操作基于仓库根目录解析，在子目录执行结果一致。
+
+## 相关
+
+- [init](/commands/init)：生成配置文件
+- [config](/commands/config)：查看生效配置与来源
+- [配置](/configuration)：配置字段与优先级

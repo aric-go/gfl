@@ -32,6 +32,7 @@ export default defineConfig({
             text: '配置与信息',
             items: [
               { text: 'init · 初始化', link: '/commands/init' },
+              { text: 'setup · 基础分支设置', link: '/commands/setup' },
               { text: 'config · 配置', link: '/commands/config' },
               { text: 'info · 仓库信息', link: '/commands/info' },
               { text: 'restore · 恢复文件', link: '/commands/restore' },

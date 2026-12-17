@@ -1,6 +1,7 @@
 [
   { "type": "file", "name": "index", "label": "总览" },
   { "type": "file", "name": "init", "label": "init 初始化" },
+  { "type": "file", "name": "setup", "label": "setup 基础分支设置" },
   { "type": "file", "name": "config", "label": "config 配置" },
   { "type": "file", "name": "start", "label": "start 功能分支" },
   { "type": "file", "name": "bugfix", "label": "bugfix 修复分支" },

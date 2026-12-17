@@ -17,6 +17,24 @@ gfl init --force
 gfl init --nickname myname
 ```
 
+### 初始化基础分支并设为默认
+
+`gfl setup`（别名 `su`）初始化 `devBaseBranch` / `productionBranch`，并将 `devBaseBranch` 设为仓库默认分支。分支名优先级：命令行参数 > 现有配置 > 默认值（`beta` / `main`）；不要求配置文件预先存在。
+
+```bash
+gfl setup            # 默认仅预览将执行的操作
+gfl setup -y         # 确认执行
+
+gfl setup --dev develop --production master       # 预览（显式分支名）
+gfl su --dev develop --production master -y       # 执行（别名）
+```
+
+不带 `-y` 时只打印操作计划，不修改任何内容。执行内容：
+1. 将分支名写入配置文件（保留原有注释；无配置时创建 `.gfl.config.yml`）
+2. 设置本地默认分支、`origin/HEAD`，并尝试通过 `gh` / `glab` 更新远端默认分支（失败仅警告，不中断）
+
+详见 [setup 命令技术文档](./commands/setup.md)。
+
 ### 配置文件
 
 GFL 使用两个配置文件：

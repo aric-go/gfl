@@ -21,6 +21,31 @@ zh-CN:
     write_config_error: "无法写入配置文件: %v"
     gitignore_skip: "配置文件已存在于 .gitignore 中, skip"
 
+  # Setup command
+  setup:
+    short: "初始化基础分支并将开发分支设为默认分支(alias: su)"
+    not_git_repo: "当前目录不是 git 仓库，请在仓库目录中执行 setup"
+    preview_title: "预览模式（未执行任何操作），将执行:\n"
+    op_config: "  1. 写入配置 %s: devBaseBranch=%s, productionBranch=%s\n"
+    op_default: "  2. 将 %s 设为默认分支:\n"
+    op_cmd: "     - %s\n"
+    preview_hint: "确认执行请添加 -y / --confirm 参数，例如: gfl setup -y\n"
+    executing: " 正在执行 setup...\n"
+    config_update_error: "更新配置文件失败: %v"
+    config_updated: "已写入配置 %s: devBaseBranch=%s, productionBranch=%s"
+    setting_default: " 正在将 %s 设为默认分支...\n"
+    setting_default_local: " 正在设置本地默认分支...\n"
+    setting_default_head: " 正在设置 origin/HEAD...\n"
+    setting_default_remote: " 正在设置远程仓库默认分支...\n"
+    set_default_head_warning: "设置 origin/HEAD 失败: %v"
+    set_default_remote_warning: "设置远程仓库默认分支失败: %v"
+    gh_not_available: "未检测到 gh 命令，已跳过远程仓库默认分支设置"
+    glab_not_available: "未检测到 glab 命令，已跳过远程仓库默认分支设置"
+    set_default_error: "设置默认分支失败: %v"
+    success: "已将 %s 设为默认分支"
+    dev_flag: "开发基础分支名 (默认 beta)"
+    production_flag: "生产分支名 (默认 main)"
+
   # Copy command
   copy:
     short: "复制当前分支到新分支(alias: cp)"
@@ -357,6 +382,31 @@ en-US:
     generate_yaml_error: "Failed to generate YAML: %v"
     write_config_error: "Failed to write configuration file: %v"
     gitignore_skip: "Configuration file already exists in .gitignore, skip"
+
+  # Setup command
+  setup:
+    short: "Initialize base branches and set dev as the default branch(alias: su)"
+    not_git_repo: "Current directory is not a git repository. Run setup inside a repository"
+    preview_title: "Preview mode (nothing executed). Would perform:\n"
+    op_config: "  1. Write config %s: devBaseBranch=%s, productionBranch=%s\n"
+    op_default: "  2. Set %s as the default branch:\n"
+    op_cmd: "     - %s\n"
+    preview_hint: "Add -y / --confirm to execute, e.g. gfl setup -y\n"
+    executing: " Executing setup...\n"
+    config_update_error: "Failed to update configuration file: %v"
+    config_updated: "Config written to %s: devBaseBranch=%s, productionBranch=%s"
+    setting_default: " Setting %s as the default branch...\n"
+    setting_default_local: " Setting local default branch...\n"
+    setting_default_head: " Setting origin/HEAD...\n"
+    setting_default_remote: " Setting remote default branch...\n"
+    set_default_head_warning: "Failed to set origin/HEAD: %v"
+    set_default_remote_warning: "Failed to set remote default branch: %v"
+    gh_not_available: "gh command not found, skipped setting remote default branch"
+    glab_not_available: "glab command not found, skipped setting remote default branch"
+    set_default_error: "Failed to set default branch: %v"
+    success: "%s is now the default branch"
+    dev_flag: "Development base branch name (default beta)"
+    production_flag: "Production branch name (default main)"
 
   # Copy command
   copy:
