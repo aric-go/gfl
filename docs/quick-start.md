@@ -33,6 +33,13 @@ go install
    gfl init --nickname yourname
    ```
 
+4. **建立基础分支并设为默认（可选）**
+   ```bash
+   gfl setup          # 先预览（不修改任何内容）
+   gfl setup -y       # 确认执行
+   ```
+   `gfl setup`（别名 `su`）读取配置中的 `devBaseBranch` / `productionBranch`（**只读取，不写入配置**），创建开发基础分支、推送到远程并设为仓库默认分支。不带 `-y` 时只预览，加 `-y` 才执行。无配置文件时采用默认值 `beta` / `main`。
+
 ## 基本工作流程
 
 ### 1. 开始新功能开发
@@ -78,6 +85,7 @@ gfl rv -o
 
 | 命令           | 功能              | 示例                |
 |----------------|-------------------|---------------------|
+| `gfl setup`    | 读取基础分支并设为默认 | `gfl su -y`     |
 | `gfl start`    | 创建功能分支      | `gfl s login`       |
 | `gfl publish`  | 发布当前分支      | `gfl p`             |
 | `gfl pr`       | 创建 Pull Request | `gfl pr --open`     |
